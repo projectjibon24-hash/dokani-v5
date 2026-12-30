@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>দোকানি অ্যাপ v5</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f766e; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 18px; }
+    .wrap { padding: 12px; max-width: 780px; margin: auto; }
+    .card { background: #fff; padding: 14px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+    .stat .label { font-size: 12px; color: #475569; }
+    .stat .val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .green { color: #15803d; }
+    .red { color: #b91c1c; }
+    .amber { color: #b45309; }
+    input, select, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #cbd5e1; box-sizing: border-box; font-size: 15px; }
+    button { background: #0f766e; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #334155; }
+    button.danger { background: #b91c1c; }
+    button.small-btn { width: auto; padding: 6px 10px; font-size: 13px; margin: 0; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .item { border-top: 1px solid #e2e8f0; padding: 10px 0; }
+    .muted { font-size: 12px; color: #64748b; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tabs button { background: #e2e8f0; color: #0f172a; margin: 0; }
+    .tabs button.active { background: #0f766e; color: #fff; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>দোকানি অ্যাপ</h1>
+      <div id="shopSubtitle" style="font-size:12px;opacity:.9;">অফলাইন হিসাব ও বাকি খাতা</div>
+    </div>
+    <button id="lockBtn" class="small-btn secondary hide" onclick="lockApp()">লক</button>
+  </header>
+
+  <div class="wrap">
+    <div id="authCard" class="card">
+      <div class="tabs">
+        <button id="tabLogin" class="active" onclick="switchAuthTab('login')">লগইন</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')">রেজিস্ট্রেশন</button>
+      </div>
+
+      <div id="loginBox">
+        <h3>দোকান অ্যাকাউন্টে লগইন</h3>
+        <input id="loginPhone" placeholder="মোবাইল নম্বর" />
+        <input id="loginPin" type="password" inputmode="numeric" placeholder="৪-সংখ্যার PIN" />
+        <button onclick="loginUser()">লগইন করুন</button>
+        <div class="muted">প্রথমবার ব্যবহার করলে "রেজিস্ট্রেশন" ট্যাবে গিয়ে দোকান ও PIN সেট করুন।</div>
+      </div>
+
+      <div id="registerBox" class="hide">
+        <h3>নতুন রেজিস্ট্রেশন (অফলাইন প্রোফাইল)</h3>
+        <input id="regShop" placeholder="দোকানের নাম" />
+        <input id="regOwner" placeholder="মালিকের নাম" />
+        <input id="regPhone" placeholder="মোবাইল নম্বর" />
+        <input id="regPin" type="password" inputmode="numeric" placeholder="নতুন ৪-সংখ্যার PIN" />
+        <button onclick="registerUser()">অ্যাকাউন্ট তৈরি করুন</button>
+      </div>
+    </div>
+
+    <div id="appArea" class="hide">
+      <div class="card">
+        <h3>হিসাবের সারসংক্ষেপ</h3>
+        <div class="grid">
+          <div class="stat">
+            <div class="label">২৪ ঘণ্টায় আয় (জমা/বিক্রি)</div>
+            <div id="inc24" class="val green">৳0</div>
+          </div>
+          <div class="stat">
+            <div class="label">২৪ ঘণ্টায় ব্যয় (খরচ)</div>
+            <div id="exp24" class="val red">৳0</div>
+          </div>
+          <div class="stat">
+            <div class="label">মোট জমা (আয়)</div>
+            <div id="totalIn" class="val green">৳0</div>
+          </div>
+          <div class="stat">
+            <div class="label">মোট খরচ</div>
+            <div id="totalOut" class="val red">৳0</div>
+          </div>
+        </div>
+        <div class="stat" style="margin-top:10px;">
+          <div class="label">মোট বাকি (কাস্টমারের কাছে পাওনা)</div>
+          <div id="totalDue" class="val amber">৳0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>নতুন হিসাব / লেনদেন</h3>
+        <input id="name" placeholder="কাস্টমার বা খাতের নাম" />
+        <input id="phone" placeholder="কাস্টমারের মোবাইল (তাগাদার জন্য)" />
+        <input id="amount" type="number" placeholder="টাকার পরিমাণ" />
+        <select id="type">
+          <option value="due">বাকি (কাস্টমারের কাছে পাওনা বাড়বে)</option>
+          <option value="income">আয় / জমা (টাকা হাতে এসেছে)</option>
+          <option value="expense">খরচ / ব্যয় (দোকান থেকে টাকা গেছে)</option>
+        </select>
+        <input id="note" placeholder="নোট (ঐচ্ছিক)" />
+        <button onclick="addEntry()">হিসাব সেভ করুন</button>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <button onclick="exportData()">ব্যাকআপ (JSON)</button>
+          <button class="secondary" onclick="document.getElementById('importFile').click()">রিস্টোর</button>
+          <button class="danger" onclick="logoutUser()">লগআউট</button>
+          <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>লেনদেনের হিস্ট্রি</h3>
+        <div id="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_KEY = "dokani_user_v5";
+    const SESSION_KEY = "dokani_logged_in_v5";
+    const DATA_KEY = "dokani_tx_v5";
+
+    const getUser = () => JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+    const getTx = () => JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+    const saveTx = (d) => localStorage.setItem(DATA_KEY, JSON.stringify(d));
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+      document.getElementById("loginBox").classList.toggle("hide", !isLogin);
+      document.getElementById("registerBox").classList.toggle("hide", isLogin);
+    }
+
+    function registerUser() {
+      const shop = document.getElementById("regShop").value.trim();
+      const owner = document.getElementById("regOwner").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const pin = document.getElementById("regPin").value.trim();
+      if (!shop || !phone || pin.length < 4) return alert("দোকানের নাম, মোবাইল এবং অন্তত ৪ সংখ্যার PIN দিন");
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ shop, owner, phone, pin }));
+      localStorage.setItem(SESSION_KEY, "1");
+      alert("রেজিস্ট্রেশন সফল হয়েছে");
+      checkAuth();
+    }
+
+    function loginUser() {
+      const user = getUser();
+      if (!user) return alert("আগে রেজিস্ট্রেশন ট্যাবে গিয়ে অ্যাকাউন্ট তৈরি করুন");
+      const phone = document.getElementById("loginPhone").value.trim();
+      const pin = document.getElementById("loginPin").value.trim();
+      if (phone === user.phone && pin === user.pin) {
+        localStorage.setItem(SESSION_KEY, "1");
+        checkAuth();
+      } else {
+        alert("মোবাইল নম্বর বা PIN সঠিক নয়");
+      }
+    }
+
+    function lockApp() {
+      localStorage.removeItem(SESSION_KEY);
+      checkAuth();
+    }
+
+    function logoutUser() {
+      lockApp();
+    }
+
+    function checkAuth() {
+      const user = getUser();
+      const loggedIn = localStorage.getItem(SESSION_KEY) === "1" && !!user;
+      document.getElementById("authCard").classList.toggle("hide", loggedIn);
+      document.getElementById("appArea").classList.toggle("hide", !loggedIn);
+      document.getElementById("lockBtn").classList.toggle("hide", !loggedIn);
+      if (loggedIn) {
+        document.getElementById("shopSubtitle").textContent = `${user.shop} (${user.phone})`;
+        render();
+      } else {
+        document.getElementById("shopSubtitle").textContent = "অফলাইন হিসাব ও বাকি খাতা";
+        if (user) document.getElementById("loginPhone").value = user.phone;
+      }
+    }
+
+    function addEntry() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const amount = Number(document.getElementById("amount").value);
+      const type = document.getElementById("type").value;
+      const note = document.getElementById("note").value.trim();
+      if (!name || !amount) return alert("নাম ও টাকার পরিমাণ দিন");
+
+      const tx = getTx();
+      tx.unshift({ id: Date.now(), ts: Date.now(), name, phone, amount, type, note, date: new Date().toLocaleString("bn-BD") });
+      saveTx(tx);
+      document.getElementById("amount").value = "";
+      document.getElementById("note").value = "";
+      render();
+    }
+
+    function waLink(item) {
+      const cleanPhone = (item.phone || "").replace(/\D/g, "");
+      const msg = encodeURIComponent(`প্রিয় ${item.name}, আপনার বকেয়া হিসাব ${item.amount} টাকা। অনুগ্রহ করে পরিশোধ করবেন।`);
+      return cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    }
+
+    function render() {
+      const tx = getTx();
+      const now = Date.now();
+      const dayMs = 24 * 60 * 60 * 1000;
+
+      let inc24 = 0, exp24 = 0, totalIn = 0, totalOut = 0, totalDue = 0;
+      tx.forEach(x => {
+        const is24 = (now - (x.ts || x.id || 0)) <= dayMs;
+        if (x.type === "income") {
+          totalIn += x.amount;
+          if (is24) inc24 += x.amount;
+        } else if (x.type === "expense") {
+          totalOut += x.amount;
+          if (is24) exp24 += x.amount;
+        } else if (x.type === "due") {
+          totalDue += x.amount;
+        }
+      });
+
+      document.getElementById("inc24").textContent = `৳${inc24}`;
+      document.getElementById("exp24").textContent = `৳${exp24}`;
+      document.getElementById("totalIn").textContent = `৳${totalIn}`;
+      document.getElementById("totalOut").textContent = `৳${totalOut}`;
+      document.getElementById("totalDue").textContent = `৳${totalDue}`;
+
+      const el = document.getElementById("list");
+      if (!tx.length) { el.innerHTML = "<p class='muted'>এখনো কোনো লেনদেন নেই।</p>"; return; }
+
+      const labelMap = { due: ["বাকি", "amber"], income: ["আয়/জমা", "green"], expense: ["খরচ", "red"] };
+      el.innerHTML = tx.map(x => {
+        const [lbl, cls] = labelMap[x.type] || ["হিসাব", ""];
+        return `
+          <div class="item">
+            <div><strong>${x.name}</strong> — <span class="${cls}">${lbl} ৳${x.amount}</span></div>
+            <div class="muted">${x.date}${x.note ? " | " + x.note : ""}</div>
+            ${x.type === "due" ? `<div style="margin-top:6px;"><a href="${waLink(x)}" target="_blank" style="text-decoration:none;"><button type="button" class="small-btn">WhatsApp তাগাদা</button></a></div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportData() {
+      const payload = { user: getUser(), tx: getTx() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dokani-full-backup.json";
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            saveTx(parsed);
+          } else if (parsed && Array.isArray(parsed.tx)) {
+            saveTx(parsed.tx);
+            if (parsed.user) localStorage.setItem(AUTH_KEY, JSON.stringify(parsed.user));
+          } else {
+            return alert("সঠিক ব্যাকআপ ফাইল নয়");
+          }
+          checkAuth();
+          alert("ব্যাকআপ রিস্টোর হয়েছে");
+        } catch { alert("ফাইল পড়া যায়নি"); }
+      };
+      reader.readAsText(file);
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    checkAuth();
+  </script>
+</body>
+</html>
