@@ -2,371 +2,312 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b70">
 <title>দোকানি অ্যাপ</title>
-<meta name="theme-color" content="#0f766e">
 <style>
-  *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-  body{margin:0;background:#f4f6f5;color:#111827;padding-bottom:96px}
-  .err-bar{display:none;background:#991b1b;color:#fff;padding:8px 12px;font-size:12px;font-weight:700}
-  .err-bar.show{display:block}
-  .header{background:#0f766e;color:#fff;padding:16px;border-bottom-left-radius:18px;border-bottom-right-radius:18px}
-  .top-row{display:flex;align-items:center;gap:12px}
-  .logo{width:42px;height:42px;border-radius:10px;background:#fff;color:#0f766e;display:grid;place-items:center;font-weight:800;font-size:20px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-  .stat{background:rgba(255,255,255,.15);padding:10px;border-radius:12px;text-align:center}
-  .stat b{display:block;font-size:15px;margin-top:4px}
-  .wrap{padding:14px}
-  .banner{background:#e0ecff;border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:14px;border:0;width:100%;text-align:left}
-  .banner-icon{width:44px;height:44px;border-radius:10px;background:#2563eb;color:#fff;display:grid;place-items:center;flex-shrink:0}
-  .grid{background:#fff;border-radius:16px;padding:14px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-  .tool{border:0;background:transparent;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#1f2937}
-  .circle{width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
-  .circle svg,.banner-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .tool span{font-size:11px;line-height:1.25;text-align:center;font-weight:600}
-  .section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
-  .btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#0f766e;color:#fff;text-decoration:none;display:inline-block}
-  .btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
-  .btn-red{background:#dc2626;color:#fff}
-  .btn-gray{background:#e5e7eb;color:#111827}
-  .filter-row{display:flex;gap:8px;margin-bottom:10px}
-  .filter-row input,.filter-row select,input,select,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px;background:#fff;font-size:14px}
-  .card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-  .card-main{flex:1;cursor:pointer}
-  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
-  .pabo{background:#dcfce7;color:#166534}.debo{background:#fee2e2;color:#991b1b}
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:9999}
-  .modal-bg.open{display:flex}
-  .modal{background:#fff;width:100%;max-height:86vh;overflow:auto;border-top-left-radius:20px;border-top-right-radius:20px;padding:16px}
-  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-  .history-item{border-bottom:1px solid #e5e7eb;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 16px;z-index:500}
-  .nav-btn{border:0;background:transparent;font-weight:700;color:#0f766e;cursor:pointer;padding:6px}
-  .fab{transform:translateY(-14px);padding:12px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(15,118,110,.35)}
-  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:10000;opacity:0;pointer-events:none;transition:opacity .2s}
-  .toast.show{opacity:1}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#17212a;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:#087b70;color:white;padding:22px 20px 24px;border-radius:0 0 25px 25px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{background:white;color:#087b70;border-radius:15px;padding:15px;font-size:27px;font-weight:bold}
+h2,h3,p{margin:0}
+.brand h2{font-size:23px}
+.brand p{font-size:14px;margin-top:5px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.summary div{background:#ffffff2b;border-radius:17px;text-align:center;padding:15px 4px}
+.summary strong{display:block;margin-top:8px;font-size:19px}
+main{padding:18px 14px 100px;max-width:850px;margin:auto}
+.recycle-banner{background:#e1edff;border-radius:17px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.recycle-banner button{background:#2464df;color:white;border:0;border-radius:12px;padding:13px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 5px;background:white;border-radius:22px;padding:20px 8px;margin-bottom:27px}
+.tile{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;color:#17212a;font-size:14px;cursor:pointer;padding:5px 0}
+.circle{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:27px}
+.c1{background:#ffe5e6;color:#b42335}.c2{background:#fff4c9;color:#a75c13}
+.c3{background:#ddf9e9;color:#168052}.c4{background:#fce3ed;color:#b51c52}
+.c5{background:#dff4ff;color:#0878a8}.c6{background:#f0eaff;color:#7148bd}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px}
+button{cursor:pointer;font-family:inherit}
+.primary{background:#087b70;color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;border:1px solid #d5dcda;border-radius:13px;background:white;font-family:inherit;font-size:15px;margin:5px 0 12px}
+textarea{min-height:90px;resize:vertical}
+.searchrow{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.account{background:white;border-radius:15px;padding:15px;margin:10px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.account small{color:#65716d}
+.amount{font-weight:bold;color:#087b70}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.actions button{border:0;border-radius:8px;padding:8px 10px;background:#e7f3f0;color:#087b70}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;padding:12px 5px;z-index:5}
+.bottom button{border:0;background:none;color:#087b70;font-weight:bold;font-size:15px;padding:10px}
+.bottom .new{background:#087b70;color:white;border-radius:30px;padding:17px 23px}
+.panel{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #00000008}
+.hidden{display:none!important}
+.back{background:#e5f3f0;border:0;color:#087b70;padding:10px 15px;border-radius:10px;margin-bottom:15px}
+.modal-bg{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:center;justify-content:center;padding:15px}
+.modal{background:white;border-radius:20px;padding:20px;width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.modal h3{margin-bottom:15px}
+.close{float:right;background:#eee;border:0;border-radius:8px;padding:7px 12px}
+.empty{text-align:center;color:#84908b;padding:30px 10px}
+.itemline{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:12px 0}
+.green{color:#087b70}.red{color:#d33}
+footer{text-align:center;color:#999;font-size:12px;margin-top:30px}
 </style>
 </head>
 <body>
 
-<div class="err-bar" id="errBar"></div>
-<div class="toast" id="toast"></div>
+<header>
+ <div class="brand">
+  <div class="logo">দ</div>
+  <div><h2>দোকানি অ্যাপ</h2><p>স্মার্ট ডিজিটাল খাতা ও হিসাব</p></div>
+ </div>
+ <div class="summary">
+  <div>মোট পাবে<strong id="totalReceive">৳ ০</strong></div>
+  <div>মোট দেবে<strong id="totalPay">৳ ০</strong></div>
+  <div>ব্যালেন্স<strong id="balance">৳ ০</strong></div>
+ </div>
+</header>
 
-<div class="header">
-  <div class="top-row">
-    <div class="logo">দ</div>
-    <div>
-      <div style="font-size:18px;font-weight:800">দোকানি অ্যাপ</div>
-      <div style="font-size:12px;opacity:.9">স্মার্ট ডিজিটাল খাতা ও হিসাব</div>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat">মোট পাবো<b id="sumPabo">৳ ০</b></div>
-    <div class="stat">মোট দেবো<b id="sumDebo">৳ ০</b></div>
-    <div class="stat">ব্যালেন্স<b id="sumNet">৳ ০</b></div>
-  </div>
+<main>
+<div id="homePage">
+ <div class="recycle-banner">
+  <button onclick="openPage('recycle')">▤</button>
+  <div><b>রিসাইকেল বিন</b><br><small>ভুল হলে চিন্তা নেই</small><br><small>ভুল করে ডিলিট করা খাতা বা হিসাব ফিরিয়ে আনুন।</small></div>
+ </div>
+
+ <div class="grid">
+  <button class="tile" onclick="openPage('stock')"><span class="circle c1">◇</span>স্টক হিসাব</button>
+  <button class="tile" onclick="openPage('notes')"><span class="circle c2">▤</span>ব্যবসার নোট</button>
+  <button class="tile" onclick="openPage('recharge')"><span class="circle c3">▯</span>রিচার্জ</button>
+  <button class="tile" onclick="openPage('bills')"><span class="circle c4">▤</span>বিল পেমেন্ট</button>
+  <button class="tile" onclick="openPage('calculator')"><span class="circle c3">▦</span>টাকা গণনা</button>
+  <button class="tile" onclick="openPage('group')"><span class="circle c2">◖</span>গ্রুপ তাগাদা</button>
+  <button class="tile" onclick="openPage('backup')"><span class="circle c5">☁</span>ব্যাকআপ</button>
+  <button class="tile" onclick="openPage('messages')"><span class="circle c4">▱</span>মেসেজ</button>
+  <button class="tile" onclick="openPage('calls')"><span class="circle c2">☎</span>ভয়েস কল</button>
+  <button class="tile" onclick="openPage('reminders')"><span class="circle c1">♧</span>রিমাইন্ডার</button>
+  <button class="tile" onclick="openPage('cards')"><span class="circle c2">▱</span>বাকির কার্ড</button>
+  <button class="tile" onclick="openPage('activity')"><span class="circle c3">◷</span>এক্টিভিটি লগ</button>
+  <button class="tile" onclick="openPage('recycle')"><span class="circle c6">▢</span>রিসাইকেল বিন</button>
+ </div>
+
+ <div class="section-head">
+  <h3>বাকি পাবে ও দেবে তালিকা</h3>
+  <button class="primary" onclick="newAccount()">+ নতুন যোগ করুন</button>
+ </div>
+ <div class="searchrow">
+  <input id="search" placeholder="নাম বা মোবাইল নম্বর খুঁজুন..." oninput="renderAccounts()">
+  <select id="filter" onchange="renderAccounts()">
+   <option value="all">সবাই</option>
+   <option value="receive">পাবে</option>
+   <option value="pay">দেবে</option>
+  </select>
+ </div>
+ <div id="accounts"></div>
 </div>
 
-<div class="wrap">
-  <button type="button" class="banner" onclick="openModal('bin')">
-    <div class="banner-icon">
-      <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-    </div>
-    <div>
-      <div style="font-weight:800">রিসাইকেল বিন <span class="badge" style="background:#2563eb;color:#fff">ভুল হলে চিন্তা নেই</span></div>
-      <div style="font-size:12px;color:#374151">ভুল করে ডিলিট করা খাতা বা হিসাব সহজেই ফিরিয়ে আনুন।</div>
-    </div>
-  </button>
-
-  <div class="grid">
-    <button type="button" class="tool" onclick="openModal('stock')">
-      <div class="circle" style="background:#fee2e2;color:#b91c1c"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
-      <span>স্টক হিসাব</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('notes')">
-      <div class="circle" style="background:#fef3c7;color:#b45309"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
-      <span>ব্যবসার নোট</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('recharge')">
-      <div class="circle" style="background:#dcfce7;color:#15803d"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-      <span>রিচার্জ</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('bill')">
-      <div class="circle" style="background:#ffe4e6;color:#be123c"><svg viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2-3-2z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></div>
-      <span>বিল পেমেন্ট</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('cash')">
-      <div class="circle" style="background:#d1fae5;color:#047857"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h2"/><path d="M14 10h2"/><path d="M8 14h2"/><path d="M14 14h2"/><path d="M8 18h8"/></svg></div>
-      <span>টাকা গণনা</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('group')">
-      <div class="circle" style="background:#fef9c3;color:#a16207"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div>
-      <span>গ্রুপ তাগাদা</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('backup')">
-      <div class="circle" style="background:#e0f2fe;color:#0369a1"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M12 12v6"/><path d="M9 15l3-3 3 3"/></svg></div>
-      <span>ব্যাকআপ</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('sms')">
-      <div class="circle" style="background:#fce7f3;color:#be185d"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div>
-      <span>মেসেজ</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('call')">
-      <div class="circle" style="background:#ffedd5;color:#c2410c"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-      <span>ভয়েস কল</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('reminder')">
-      <div class="circle" style="background:#fee2e2;color:#dc2626"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-      <span>রিমাইন্ডার</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('card')">
-      <div class="circle" style="background:#fef3c7;color:#92400e"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-      <span>বাকির কার্ড</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('log')">
-      <div class="circle" style="background:#dcfce7;color:#166534"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-      <span>এক্টিভিটি লগ</span>
-    </button>
-    <button type="button" class="tool" onclick="openModal('bin')">
-      <div class="circle" style="background:#ede9fe;color:#6d28d9"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></div>
-      <span>রিসাইকেল বিন</span>
-    </button>
-  </div>
-
-  <div class="section-head">
-    <h3 style="margin:0;font-size:16px">বাকি পাবো ও দেবো তালিকা</h3>
-    <button type="button" class="btn btn-sm" onclick="openModal('addKhata')">+ নতুন যোগ করুন</button>
-  </div>
-
-  <div class="filter-row">
-    <input id="searchInput" oninput="render()" placeholder="নাম বা মোবাইল নম্বর খুঁজুন...">
-    <select id="typeFilter" onchange="render()" style="width:120px">
-      <option value="all">সবাই</option>
-      <option value="pabo">পাবো</option>
-      <option value="debo">দেবো</option>
-    </select>
-  </div>
-
-  <div id="khataList"></div>
+<div id="subPage" class="hidden">
+ <button class="back" onclick="goHome()">← হোমে ফিরে যান</button>
+ <h2 id="pageTitle"></h2>
+ <div id="pageContent"></div>
 </div>
+<footer>দোকানি অ্যাপ · আপনার হিসাব, আপনার নিয়ন্ত্রণ</footer>
+</main>
 
-<div class="nav">
-  <button type="button" class="nav-btn" onclick="window.scrollTo(0,0)">হোম</button>
-  <button type="button" class="btn fab" onclick="openModal('addKhata')">নতুন খাতা</button>
-  <button type="button" class="nav-btn" onclick="openModal('bin')">বিন (<span id="binCount">0</span>)</button>
-</div>
+<nav class="bottom">
+ <button onclick="goHome()">হোম</button>
+ <button class="new" onclick="newAccount()">নতুন খাতা</button>
+ <button onclick="openPage('recycle')">বিন (<span id="binCount">0</span>)</button>
+</nav>
 
-<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="modalTitle" style="margin:0"></h3>
-      <button type="button" class="btn btn-sm btn-gray" onclick="closeModal()">বন্ধ</button>
-    </div>
-    <div id="modalBody"></div>
-  </div>
-</div>
+<div id="modalRoot"></div>
 
 <script>
-var KEY = 'dokani_v5_final_v1';
-var TITLES = {
-  addKhata:'নতুন খাতা যোগ', stock:'স্টক হিসাব', notes:'ব্যবসার নোট', recharge:'রিচার্জ',
-  bill:'বিল পেমেন্ট', cash:'টাকা গণনা', group:'গ্রুপ তাগাদা', backup:'ব্যাকআপ',
-  sms:'মেসেজ', call:'ভয়েস কল', reminder:'রিমাইন্ডার', card:'বাকির কার্ড',
-  log:'এক্টিভিটি লগ', bin:'রিসাইকেল বিন'
-};
+const KEY='dokani_v5_data';
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+data.accounts=data.accounts||[];
+data.stock=data.stock||[];
+data.notes=data.notes||[];
+data.reminders=data.reminders||[];
+data.trash=data.trash||[];
+data.activity=data.activity||[];
+data.transactions=data.transactions||[];
 
-window.onerror = function(msg, src, line){
-  var b = document.getElementById('errBar');
-  if(b){ b.textContent = 'ত্রুটি: ' + msg + ' (Line ' + line + ')'; b.classList.add('show'); }
-};
-
-function emptyState(){
-  return {khata:[], bin:[], logs:[], stock:[], notes:[], recharge:[], sms:[], call:[], reminder:[], card:[], billLocked:true};
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ updateSummary();renderAccounts();
+ document.getElementById('binCount').textContent=data.trash.length;
 }
-
-function loadState(){
-  var s = emptyState();
-  try{
-    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if(raw && typeof raw === 'object'){
-      for(var k in s){
-        if(Object.prototype.hasOwnProperty.call(raw, k)) s[k] = raw[k];
-      }
-    }
-  }catch(e){}
-  return s;
+function money(n){return '৳ '+Number(n||0).toLocaleString('en-BD')}
+function log(t){data.activity.unshift({text:t,date:new Date().toLocaleString('bn-BD')});data.activity=data.activity.slice(0,200)}
+function updateSummary(){
+ let r=0,p=0;
+ data.accounts.forEach(a=>{
+  if(a.type==='receive')r+=Number(a.amount);
+  else p+=Number(a.amount);
+ });
+ document.getElementById('totalReceive').textContent=money(r);
+ document.getElementById('totalPay').textContent=money(p);
+ document.getElementById('balance').textContent=money(r-p);
+ document.getElementById('binCount').textContent=data.trash.length;
 }
-
-var state = loadState();
-
-function toast(msg){
-  var el = document.getElementById('toast');
-  if(!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+function goHome(){
+ document.getElementById('homePage').classList.remove('hidden');
+ document.getElementById('subPage').classList.add('hidden');
 }
-
-function save(msg){
-  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
-  render();
-  if(msg) toast(msg);
+function openPage(id){
+ document.getElementById('homePage').classList.add('hidden');
+ document.getElementById('subPage').classList.remove('hidden');
+ const titles={stock:'স্টক হিসাব',notes:'ব্যবসার নোট',recharge:'রিচার্জ',bills:'বিল পেমেন্ট',calculator:'টাকা গণনা',group:'গ্রুপ তাগাদা',backup:'ব্যাকআপ',messages:'মেসেজ',calls:'ভয়েস কল',reminders:'রিমাইন্ডার',cards:'বাকির কার্ড',activity:'এক্টিভিটি লগ',recycle:'রিসাইকেল বিন'};
+ document.getElementById('pageTitle').textContent=titles[id]||id;
+ const c=document.getElementById('pageContent');
+ c.innerHTML='';
+ if(id==='stock')stockPage(c);
+ if(id==='notes')notesPage(c);
+ if(id==='recharge')transactionPage(c,'রিচার্জ');
+ if(id==='bills')transactionPage(c,'বিল পেমেন্ট');
+ if(id==='calculator')calculatorPage(c);
+ if(id==='group')groupPage(c);
+ if(id==='backup')backupPage(c);
+ if(id==='messages')messagePage(c);
+ if(id==='calls')callPage(c);
+ if(id==='reminders')reminderPage(c);
+ if(id==='cards')cardPage(c);
+ if(id==='activity')activityPage(c);
+ if(id==='recycle')recyclePage(c);
 }
-
-function addLog(text){
-  state.logs.unshift({text:text, time:new Date().toLocaleString('bn-BD')});
-  state.logs = state.logs.slice(0,120);
+function renderAccounts(){
+ const box=document.getElementById('accounts');if(!box)return;
+ const q=(document.getElementById('search').value||'').toLowerCase();
+ const f=document.getElementById('filter').value;
+ const list=data.accounts.filter(a=>(a.name+' '+a.phone).toLowerCase().includes(q)&&(f==='all'||a.type===f));
+ box.innerHTML=list.length?'':'<div class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।<br>নতুন খাতা খুলুন।</div>';
+ list.forEach(a=>{
+  let d=document.createElement('div');d.className='account';
+  d.innerHTML=`<div><b>${esc(a.name)}</b><br><small>${esc(a.phone||'মোবাইল নম্বর নেই')} · ${a.type==='receive'?'পাবে':'দেবে'}</small><div class="amount">${money(a.amount)}</div><div class="actions"><button onclick="addPayment('${a.id}')">জমা/পরিশোধ</button><button onclick="editAccount('${a.id}')">সম্পাদনা</button><button onclick="deleteAccount('${a.id}')">ডিলিট</button></div></div>`;
+  box.appendChild(d);
+ });
 }
-
-function fmt(n){ return '৳ ' + Number(n || 0).toLocaleString('bn-BD'); }
-function esc(s){
-  return String(s || '').replace(/[&<>"']/g, function(m){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
-  });
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function newAccount(){
+ modal(`<h3>নতুন খাতা তৈরি করুন</h3>
+ <label>নাম</label><input id="aName" placeholder="ক্রেতা বা বিক্রেতার নাম">
+ <label>মোবাইল নম্বর</label><input id="aPhone" inputmode="tel" placeholder="01XXXXXXXXX">
+ <label>হিসাবের ধরন</label><select id="aType"><option value="receive">আমি টাকা পাব</option><option value="pay">আমি টাকা দেব</option></select>
+ <label>টাকার পরিমাণ</label><input id="aAmount" type="number" min="0" placeholder="টাকার পরিমাণ">
+ <label>বিবরণ</label><textarea id="aDesc" placeholder="বিস্তারিত লিখুন"></textarea>
+ <button class="primary" onclick="createAccount()">সংরক্ষণ করুন</button>`);
 }
-
-function render(){
-  var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-  var tf = document.getElementById('typeFilter').value;
-  var pabo = 0, debo = 0, i;
-  for(i=0;i<state.khata.length;i++){
-    var k = state.khata[i];
-    if(k.type === 'pabo') pabo += Number(k.balance || 0);
-    else debo += Number(k.balance || 0);
-  }
-  document.getElementById('sumPabo').textContent = fmt(pabo);
-  document.getElementById('sumDebo').textContent = fmt(debo);
-  document.getElementById('sumNet').textContent = fmt(pabo - debo);
-  document.getElementById('binCount').textContent = state.bin.length;
-
-  var rows = [];
-  for(i=0;i<state.khata.length;i++){
-    var item = state.khata[i];
-    var okType = (tf === 'all' || item.type === tf);
-    var okQ = (!q || String(item.name||'').toLowerCase().indexOf(q) > -1 || String(item.phone||'').indexOf(q) > -1);
-    if(okType && okQ){
-      rows.push(
-        '<div class="card">' +
-          '<div class="card-main" onclick="openHistory(\'' + esc(item.id) + '\')">' +
-            '<div style="font-weight:700">' + esc(item.name) + ' <span class="badge ' + item.type + '">' + (item.type==='pabo'?'পাবো':'দেবো') + '</span></div>' +
-            '<div style="font-size:12px;color:#6b7280">' + esc(item.phone||'নম্বর নেই') + ' • হিস্ট্রি দেখুন</div>' +
-          '</div>' +
-          '<div style="text-align:right">' +
-            '<div style="font-weight:800;color:' + (item.type==='pabo'?'#15803d':'#b91c1c') + '">' + fmt(item.balance) + '</div>' +
-            '<button type="button" class="btn btn-sm btn-red" style="margin-top:6px" onclick="delKhata(\'' + esc(item.id) + '\')">ডিলিট</button>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-  }
-  document.getElementById('khataList').innerHTML = rows.length ? rows.join('') : '<div class="card" style="justify-content:center;color:#6b7280">কোনো খাতা নেই। "+ নতুন যোগ করুন" চাপুন।</div>';
+function createAccount(){
+ let name=document.getElementById('aName').value.trim(),amount=Number(document.getElementById('aAmount').value);
+ if(!name||amount<0){alert('নাম ও সঠিক টাকার পরিমাণ দিন');return}
+ data.accounts.push({id:String(Date.now()),name,phone:document.getElementById('aPhone').value,type:document.getElementById('aType').value,amount,desc:document.getElementById('aDesc').value});
+ log('নতুন খাতা তৈরি: '+name);closeModal();save();
 }
-
-function showModal(title, html){
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = html;
-  var bg = document.getElementById('modalBg');
-  bg.classList.add('open');
-  bg.style.display = 'flex';
+function editAccount(id){
+ let a=data.accounts.find(x=>x.id===id);if(!a)return;
+ modal(`<h3>খাতা সম্পাদনা</h3><input id="eName" value="${esc(a.name)}"><input id="ePhone" value="${esc(a.phone)}" placeholder="মোবাইল"><select id="eType"><option value="receive">পাবে</option><option value="pay">দেবে</option></select><input id="eAmount" type="number" value="${a.amount}"><textarea id="eDesc">${esc(a.desc)}</textarea><button class="primary" onclick="updateAccount('${id}')">আপডেট করুন</button>`);
+ document.getElementById('eType').value=a.type;
 }
-
-function closeModal(){
-  var bg = document.getElementById('modalBg');
-  bg.classList.remove('open');
-  bg.style.display = 'none';
+function updateAccount(id){
+ let a=data.accounts.find(x=>x.id===id);if(!a)return;
+ a.name=document.getElementById('eName').value.trim();
+ a.phone=document.getElementById('ePhone').value;
+ a.type=document.getElementById('eType').value;
+ a.amount=Number(document.getElementById('eAmount').value);
+ a.desc=document.getElementById('eDesc').value;
+ log('খাতা সম্পাদনা: '+a.name);closeModal();save();
 }
-
-function openModal(id){
-  var html = '';
-  if(id === 'addKhata'){
-    html = '<form onsubmit="addKhata(event)" style="display:grid;gap:10px">' +
-      '<input id="kName" required placeholder="নাম">' +
-      '<input id="kPhone" placeholder="মোবাইল নম্বর">' +
-      '<select id="kType"><option value="pabo">বাকি পাবো</option><option value="debo">বাকি দেবো</option></select>' +
-      '<input id="kAmt" type="number" min="0" value="0" placeholder="শুরুর টাকা">' +
-      '<button type="submit" class="btn">সেভ করুন</button>' +
-    '</form>';
-  } else if(id === 'bin'){
-    if(!state.bin.length) html = '<div style="color:#6b7280">রিসাইকেল বিন খালি</div>';
-    else {
-      for(var i=0;i<state.bin.length;i++){
-        var b = state.bin[i];
-        var label = b.kind==='khata' ? b.data.name : (b.kind==='tx' ? (b.khataName||'')+' লেনদেন' : String(b.data||''));
-        html += '<div class="history-item"><div><b>' + esc(label) + '</b><div style="font-size:11px;color:#6b7280">' + esc(b.deletedAt) + '</div></div>' +
-          '<div style="display:flex;gap:6px"><button type="button" class="btn btn-sm" onclick="restoreBin(' + i + ')">ফিরিয়ে আনুন</button>' +
-          '<button type="button" class="btn btn-sm btn-red" onclick="permBin(' + i + ')">স্থায়ী ডিলিট</button></div></div>';
-      }
-    }
-  } else if(id === 'log'){
-    if(!state.logs.length) html = '<div style="color:#6b7280">কোনো লগ নেই</div>';
-    else {
-      for(var j=0;j<state.logs.length;j++){
-        html += '<div class="history-item"><div>' + esc(state.logs[j].text) + '<div style="font-size:11px;color:#6b7280">' + esc(state.logs[j].time) + '</div></div></div>';
-      }
-    }
-  } else if(id === 'cash'){
-    var notes = [1000,500,200,100,50,20,10,5,2,1];
-    for(var n=0;n<notes.length;n++){
-      html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>৳ ' + notes[n] + '</b><input type="number" min="0" data-note="' + notes[n] + '" oninput="calcCash()" style="width:110px" placeholder="নোট সংখ্যা"></div>';
-    }
-    html += '<div style="font-size:18px;font-weight:800;margin-top:10px">মোট: <span id="cashTotal">৳ ০</span></div>';
-  } else if(id === 'bill'){
-    html = '<p>বিল পেমেন্ট বর্তমানে <b>' + (state.billLocked?'লক':'আনলক') + '</b> আছে।</p><button type="button" class="btn" onclick="toggleBill()">' + (state.billLocked?'আনলক করুন':'লক করুন') + '</button>';
-  } else if(id === 'backup'){
-    html = '<textarea id="backupBox" rows="6" readonly>' + esc(JSON.stringify(state)) + '</textarea>' +
-      '<button type="button" class="btn" style="margin-top:8px" onclick="copyBackup()">ব্যাকআপ কপি করুন</button>' +
-      '<textarea id="restoreBox" rows="3" style="margin-top:10px" placeholder="ব্যাকআপ JSON পেস্ট করুন..."></textarea>' +
-      '<button type="button" class="btn btn-gray" style="margin-top:8px" onclick="restoreBackup()">ব্যাকআপ রিস্টোর করুন</button>';
-  } else if(id === 'group'){
-    var has = false;
-    for(var g=0;g<state.khata.length;g++){
-      if(state.khata[g].type==='pabo' && Number(state.khata[g].balance||0)>0){
-        has = true;
-        html += '<div class="history-item"><span>' + esc(state.khata[g].name) + ' — <b>' + fmt(state.khata[g].balance) + '</b></span><a class="btn btn-sm" href="tel:' + esc(state.khata[g].phone||'') + '">কল</a></div>';
-      }
-    }
-    if(!has) html = '<div style="color:#6b7280">তাগাদা দেওয়ার মতো কেউ নেই</div>';
-  } else {
-    var list = state[id] || [];
-    html = '<form onsubmit="addSimple(event,\'' + esc(id) + '\')" style="display:grid;gap:8px;margin-bottom:12px"><input id="sText" required placeholder="নতুন এন্ট্রি লিখুন..."><button type="submit" class="btn">যোগ করুন</button></form>';
-    if(!list.length) html += '<div style="color:#6b7280">কোনো এন্ট্রি নেই</div>';
-    else {
-      for(var m=0;m<list.length;m++){
-        html += '<div class="history-item"><span>' + esc(list[m]) + '</span><button type="button" class="btn btn-sm btn-red" onclick="delSimple(\'' + esc(id) + '\',' + m + ')">ডিলিট</button></div>';
-      }
-    }
-  }
-  showModal(TITLES[id] || 'অপশন', html);
+function addPayment(id){
+ let a=data.accounts.find(x=>x.id===id);if(!a)return;
+ modal(`<h3>জমা / পরিশোধ</h3><p>${esc(a.name)} · বর্তমান ${money(a.amount)}</p><label>টাকার পরিমাণ</label><input id="payAmount" type="number" min="1"><label>বিবরণ</label><input id="payDesc" placeholder="টাকা জমা/পরিশোধ"><button class="primary" onclick="confirmPayment('${id}')">সংরক্ষণ করুন</button>`);
 }
-
-function addKhata(e){
-  e.preventDefault();
-  var name = document.getElementById('kName').value.trim();
-  var phone = document.getElementById('kPhone').value.trim();
-  var type = document.getElementById('kType').value;
-  var bal = Number(document.getElementById('kAmt').value || 0);
-  state.khata.unshift({
-    id:String(Date.now()+Math.random()), name:name, phone:phone, type:type, balance:bal,
-    history: bal ? [{id:String(Date.now()+1), kind:'add', amount:bal, note:'শুরুর হিসাব', time:new Date().toLocaleString('bn-BD')}] : []
-  });
-  addLog('নতুন খাতা: ' + name);
-  save('খাতা যোগ হয়েছে');
-  closeModal();
+function confirmPayment(id){
+ let a=data.accounts.find(x=>x.id===id),n=Number(document.getElementById('payAmount').value);
+ if(!a||!n||n<=0)return alert('সঠিক পরিমাণ লিখুন');
+ a.amount=Math.max(0,a.amount-n);
+ data.transactions.unshift({name:a.name,amount:n,date:new Date().toLocaleString('bn-BD'),type:'জমা/পরিশোধ'});
+ log(a.name+' এর হিসাব থেকে '+money(n)+' কমানো হয়েছে');
+ closeModal();save();
 }
-
-function delKhata(id){
-  for(var i=0;i<state.khata.length;i++){
-    if(state.khata[i].id === id){
-      var rm = state.khata.splice(i,1)[0];
-      state.bin.unshift({kind:'khata', deletedAt:new Date().toLocaleString('bn-BD'), data:rm});
-      addLog('খাতা ডিলিট: ' + rm.name);
-      save('খাতা রিসাইকেল বিনে গেছে');
-      break;
-    }
-  }
+function deleteAccount(id){
+ let i=data.accounts.findIndex(x=>x.id===id);if(i<0)return;
+ data.trash.push({kind:'account',item:data.accounts[i]});log('খাতা ডিলিট: '+data.accounts[i].name);
+ data.accounts.splice(i,1);save();
 }
+function modal(html){
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">বন্ধ</button>${html}</div></div>`;
+}
+function closeModal(){document.getElementById('modalRoot').innerHTML='';}
 
-function openHistory(id){
-  var k = null, i;
-  for(i=0;i<state.khata.length;i++){ if(state.kh
+function stockPage(c){
+ c.innerHTML=`<div class="panel"><h3>নতুন পণ্য যোগ করুন</h3><input id="sName" placeholder="পণ্যের নাম"><input id="sQty" type="number" placeholder="পরিমাণ"><input id="sPrice" type="number" placeholder="একক মূল্য"><button class="primary" onclick="addStock()">পণ্য সংরক্ষণ</button></div><div class="panel"><h3>পণ্যের তালিকা</h3><div id="stockList"></div></div>`;
+ renderStock();
+}
+function addStock(){
+ let name=document.getElementById('sName').value.trim(),qty=Number(document.getElementById('sQty').value),price=Number(document.getElementById('sPrice').value);
+ if(!name||qty<=0)return alert('পণ্যের নাম ও পরিমাণ দিন');
+ data.stock.push({id:Date.now()+'',name,qty,price});log('স্টক যোগ: '+name);save();openPage('stock');
+}
+function renderStock(){
+ let el=document.getElementById('stockList');if(!el)return;
+ el.innerHTML=data.stock.length?'':'কোনো পণ্য নেই';
+ data.stock.forEach(x=>el.innerHTML+=`<div class="itemline"><span><b>${esc(x.name)}</b><br>পরিমাণ: ${x.qty} · মূল্য: ${money(x.price)}</span><button onclick="removeStock('${x.id}')">ডিলিট</button></div>`);
+}
+function removeStock(id){
+ let i=data.stock.findIndex(x=>x.id===id);if(i<0)return;
+ data.trash.push({kind:'stock',item:data.stock[i]});data.stock.splice(i,1);log('স্টক থেকে পণ্য ডিলিট');save();openPage('stock');
+}
+function notesPage(c){
+ c.innerHTML=`<div class="panel"><h3>নতুন ব্যবসার নোট</h3><input id="nTitle" placeholder="নোটের শিরোনাম"><textarea id="nText" placeholder="আপনার নোট লিখুন"></textarea><button class="primary" onclick="addNote()">নোট সংরক্ষণ</button></div><div class="panel" id="noteList"></div>`;
+ data.notes.forEach((n,i)=>document.getElementById('noteList').innerHTML+=`<div class="itemline"><span><b>${esc(n.title)}</b><br>${esc(n.text)}</span><button onclick="deleteNote(${i})">ডিলিট</button></div>`);
+}
+function addNote(){
+ let title=document.getElementById('nTitle').value,text=document.getElementById('nText').value;
+ if(!title&&!text)return alert('নোট লিখুন');
+ data.notes.unshift({title,text});log('ব্যবসার নোট যোগ');save();openPage('notes');
+}
+function deleteNote(i){data.notes.splice(i,1);save();openPage('notes')}
+function transactionPage(c,title){
+ c.innerHTML=`<div class="panel"><h3>${title} এর হিসাব</h3><input id="tName" placeholder="নাম / নম্বর / প্রতিষ্ঠানের নাম"><input id="tAmount" type="number" placeholder="টাকার পরিমাণ"><input id="tDesc" placeholder="বিবরণ"><button class="primary" onclick="saveTransaction('${title}')">হিসাব সংরক্ষণ</button></div><div class="panel" id="transList"></div>`;
+ data.transactions.filter(t=>t.type===title).forEach(t=>document.getElementById('transList').innerHTML+=`<div class="itemline">${esc(t.name)} · ${money(t.amount)}<br><small>${esc(t.date)}</small></div>`);
+}
+function saveTransaction(type){
+ let name=document.getElementById('tName').value,amount=Number(document.getElementById('tAmount').value);
+ if(!name||amount<=0)return alert('নাম ও টাকার পরিমাণ দিন');
+ data.transactions.unshift({name,amount,type,date:new Date().toLocaleString('bn-BD'),desc:document.getElementById('tDesc').value});
+ log(type+' হিসাব যোগ: '+name);save();openPage(type==='রিচার্জ'?'recharge':'bills');
+}
+function calculatorPage(c){
+ c.innerHTML=`<div class="panel"><h3>টাকা গণনা</h3><input id="calcA" type="number" placeholder="প্রথম সংখ্যা"><select id="calcOp"><option value="+">যোগ (+)</option><option value="-">বিয়োগ (-)</option><option value="*">গুণ (×)</option><option value="/">ভাগ (÷)</option></select><input id="calcB" type="number" placeholder="দ্বিতীয় সংখ্যা"><button class="primary" onclick="calculate()">হিসাব করুন</button><h2 id="calcResult" style="margin-top:20px">ফলাফল: ০</h2></div>`;
+}
+function calculate(){
+ let a=Number(document.getElementById('calcA').value),b=Number(document.getElementById('calcB').value),op=document.getElementById('calcOp').value;
+ let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:b===0?'ভাগ করা যাবে না':a/b;
+ document.getElementById('calcResult').textContent='ফলাফল: '+r;
+}
+function groupPage(c){
+ c.innerHTML=`<div class="panel"><h3>গ্রুপ তাগাদা</h3><p>যাদের টাকা বাকি আছে তাদের তালিকা থেকে মেসেজ তৈরি করুন।</p><div id="groupList"></div><button class="primary" onclick="groupMessage()">মেসেজ তৈরি করুন</button></div>`;
+ data.accounts.filter(a=>a.type==='receive').forEach(a=>document.getElementById('groupList').innerHTML+=`<p><label><input type="checkbox" class="groupCheck" value="${a.id}" style="width:auto"> ${esc(a.name)} (${money(a.amount)})</label></p>`);
+}
+function groupMessage(){
+ let ids=[...document.querySelectorAll('.groupCheck:checked')].map(x=>x.value);
+ let names=data.accounts.filter(a=>ids.includes(a.id)).map(a=>a.name+' - '+money(a.amount)).join('\n');
+ if(!names)return alert('অন্তত একজনকে নির্বাচন করুন');
+ modal(`<h3>তাগাদা মেসেজ</h3><textarea id="groupText">প্রিয় গ্রাহক, আপনার বকেয়া হিসাব:\n${names}\nদয়া করে পরিশোধ করুন। ধন্যবাদ।</textarea><button class="primary" onclick="sendWhatsApp(document.getElementById('groupText').value)">WhatsApp-এ পাঠান</button>`);
+}
+function backupPage(c){
+ c.innerHTML=`<div class="panel"><h3>ডেটা ব্যাকআপ</h3><p>আপনার খাতা, স্টক, নোট ও অন্যান্য তথ্য JSON ফাইলে সংরক্ষণ করুন।</p><button class="primary" onclick="downloadBackup()">ব্যাকআপ ডাউনলোড</button><hr><h3>ব্যাকআপ ফিরিয়ে আনুন</h3><input type="file" id="backupFile" accept=".json,application/json"><button class="primary" onclick="restoreBackup()">ব্যাকআপ আপলোড</button></div>`;
+}
+function downloadBackup(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='dokani-backup.json';a.click();URL.revokeObjectURL(url);
+ log('ব্যাকআপ ডাউনলোড');
+}
+function restoreBackup(){
+ let f=document.getElementById('backupFile').files[0];if(!f)return alert('ব্যাকআপ ফাইল নির্বাচন করুন');
+ let r=new FileReader();r.onload=()=>{
+ try{let x=JSON.parse(r.result);if(!x.accounts||!Array.isArray(x.accounts))throw Error();data=x;data.stock=data.stock||[];data.notes=data.notes||[];data.reminders=data.reminders||[];data.trash=data.trash||[];data.activity=data.activity||[];data.transactions=data.transactions||[];log('ব্যাকআপ ফিরিয়ে আনা হয়েছে');save();alert('ব্যাকআপ সফলভাবে ফিরিয়ে আনা হয়েছে');openPage('backup')}catch(e){alert('সঠিক ব্যাকআপ ফাইল নয়')}
+ };r.readAsText(f);
+}
+function messagePage(c){
+ c.innerHTML=`<div class="panel"><h3>মেসেজ পাঠান</h3><input id="mPhone" placeholder="মোবাইল নম্বর"><textarea id="mText" placeholder="আপনার মেসেজ
