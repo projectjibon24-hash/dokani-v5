@@ -25,7 +25,7 @@
   .circle svg,.banner-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .tool span{font-size:11px;line-height:1.25;text-align:center;font-weight:600}
   .section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
-  .btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#0f766e;color:#fff}
+  .btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#0f766e;color:#fff;text-decoration:none;display:inline-block}
   .btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
   .btn-red{background:#dc2626;color:#fff}
   .btn-gray{background:#e5e7eb;color:#111827}
@@ -35,15 +35,15 @@
   .card-main{flex:1;cursor:pointer}
   .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
   .pabo{background:#dcfce7;color:#166534}.debo{background:#fee2e2;color:#991b1b}
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:100}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:9999}
   .modal-bg.open{display:flex}
   .modal{background:#fff;width:100%;max-height:86vh;overflow:auto;border-top-left-radius:20px;border-top-right-radius:20px;padding:16px}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .history-item{border-bottom:1px solid #e5e7eb;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 16px;z-index:50}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 16px;z-index:500}
   .nav-btn{border:0;background:transparent;font-weight:700;color:#0f766e;cursor:pointer;padding:6px}
   .fab{transform:translateY(-14px);padding:12px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(15,118,110,.35)}
-  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:10000;opacity:0;pointer-events:none;transition:opacity .2s}
   .toast.show{opacity:1}
 </style>
 </head>
@@ -68,7 +68,7 @@
 </div>
 
 <div class="wrap">
-  <button type="button" class="banner" data-action="modal" data-target="bin">
+  <button type="button" class="banner" onclick="openModal('bin')">
     <div class="banner-icon">
       <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
     </div>
@@ -78,56 +78,56 @@
     </div>
   </button>
 
-  <div class="grid" id="toolsGrid">
-    <button type="button" class="tool" data-action="modal" data-target="stock">
+  <div class="grid">
+    <button type="button" class="tool" onclick="openModal('stock')">
       <div class="circle" style="background:#fee2e2;color:#b91c1c"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
       <span>স্টক হিসাব</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="notes">
+    <button type="button" class="tool" onclick="openModal('notes')">
       <div class="circle" style="background:#fef3c7;color:#b45309"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
       <span>ব্যবসার নোট</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="recharge">
+    <button type="button" class="tool" onclick="openModal('recharge')">
       <div class="circle" style="background:#dcfce7;color:#15803d"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
       <span>রিচার্জ</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="bill">
+    <button type="button" class="tool" onclick="openModal('bill')">
       <div class="circle" style="background:#ffe4e6;color:#be123c"><svg viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2-3-2z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></div>
       <span>বিল পেমেন্ট</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="cash">
+    <button type="button" class="tool" onclick="openModal('cash')">
       <div class="circle" style="background:#d1fae5;color:#047857"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h2"/><path d="M14 10h2"/><path d="M8 14h2"/><path d="M14 14h2"/><path d="M8 18h8"/></svg></div>
       <span>টাকা গণনা</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="group">
+    <button type="button" class="tool" onclick="openModal('group')">
       <div class="circle" style="background:#fef9c3;color:#a16207"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div>
       <span>গ্রুপ তাগাদা</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="backup">
+    <button type="button" class="tool" onclick="openModal('backup')">
       <div class="circle" style="background:#e0f2fe;color:#0369a1"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M12 12v6"/><path d="M9 15l3-3 3 3"/></svg></div>
       <span>ব্যাকআপ</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="sms">
+    <button type="button" class="tool" onclick="openModal('sms')">
       <div class="circle" style="background:#fce7f3;color:#be185d"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div>
       <span>মেসেজ</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="call">
+    <button type="button" class="tool" onclick="openModal('call')">
       <div class="circle" style="background:#ffedd5;color:#c2410c"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
       <span>ভয়েস কল</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="reminder">
+    <button type="button" class="tool" onclick="openModal('reminder')">
       <div class="circle" style="background:#fee2e2;color:#dc2626"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
       <span>রিমাইন্ডার</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="card">
+    <button type="button" class="tool" onclick="openModal('card')">
       <div class="circle" style="background:#fef3c7;color:#92400e"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
       <span>বাকির কার্ড</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="log">
+    <button type="button" class="tool" onclick="openModal('log')">
       <div class="circle" style="background:#dcfce7;color:#166534"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
       <span>এক্টিভিটি লগ</span>
     </button>
-    <button type="button" class="tool" data-action="modal" data-target="bin">
+    <button type="button" class="tool" onclick="openModal('bin')">
       <div class="circle" style="background:#ede9fe;color:#6d28d9"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></div>
       <span>রিসাইকেল বিন</span>
     </button>
@@ -135,12 +135,12 @@
 
   <div class="section-head">
     <h3 style="margin:0;font-size:16px">বাকি পাবো ও দেবো তালিকা</h3>
-    <button type="button" class="btn btn-sm" data-action="modal" data-target="addKhata">+ নতুন যোগ করুন</button>
+    <button type="button" class="btn btn-sm" onclick="openModal('addKhata')">+ নতুন যোগ করুন</button>
   </div>
 
   <div class="filter-row">
-    <input id="searchInput" placeholder="নাম বা মোবাইল নম্বর খুঁজুন...">
-    <select id="typeFilter" style="width:120px">
+    <input id="searchInput" oninput="render()" placeholder="নাম বা মোবাইল নম্বর খুঁজুন...">
+    <select id="typeFilter" onchange="render()" style="width:120px">
       <option value="all">সবাই</option>
       <option value="pabo">পাবো</option>
       <option value="debo">দেবো</option>
@@ -151,199 +151,222 @@
 </div>
 
 <div class="nav">
-  <button type="button" class="nav-btn" data-action="home">হোম</button>
-  <button type="button" class="btn fab" data-action="modal" data-target="addKhata">নতুন খাতা</button>
-  <button type="button" class="nav-btn" data-action="modal" data-target="bin">বিন (<span id="binCount">0</span>)</button>
+  <button type="button" class="nav-btn" onclick="window.scrollTo(0,0)">হোম</button>
+  <button type="button" class="btn fab" onclick="openModal('addKhata')">নতুন খাতা</button>
+  <button type="button" class="nav-btn" onclick="openModal('bin')">বিন (<span id="binCount">0</span>)</button>
 </div>
 
-<div class="modal-bg" id="modalBg">
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <div class="modal-head">
       <h3 id="modalTitle" style="margin:0"></h3>
-      <button type="button" class="btn btn-sm btn-gray" data-action="closeModal">বন্ধ</button>
+      <button type="button" class="btn btn-sm btn-gray" onclick="closeModal()">বন্ধ</button>
     </div>
     <div id="modalBody"></div>
   </div>
 </div>
 
 <script>
-(function(){
-  var KEY = 'dokani_v5_safe_v2';
-  var TITLES = {
-    addKhata:'নতুন খাতা যোগ', stock:'স্টক হিসাব', notes:'ব্যবসার নোট', recharge:'রিচার্জ',
-    bill:'বিল পেমেন্ট', cash:'টাকা গণনা', group:'গ্রুপ তাগাদা', backup:'ব্যাকআপ',
-    sms:'মেসেজ', call:'ভয়েস কল', reminder:'রিমাইন্ডার', card:'বাকির কার্ড',
-    log:'এক্টিভিটি লগ', bin:'রিসাইকেল বিন'
-  };
+var KEY = 'dokani_v5_final_v1';
+var TITLES = {
+  addKhata:'নতুন খাতা যোগ', stock:'স্টক হিসাব', notes:'ব্যবসার নোট', recharge:'রিচার্জ',
+  bill:'বিল পেমেন্ট', cash:'টাকা গণনা', group:'গ্রুপ তাগাদা', backup:'ব্যাকআপ',
+  sms:'মেসেজ', call:'ভয়েস কল', reminder:'রিমাইন্ডার', card:'বাকির কার্ড',
+  log:'এক্টিভিটি লগ', bin:'রিসাইকেল বিন'
+};
 
-  window.onerror = function(msg, src, line){
-    var b = document.getElementById('errBar');
-    if(b){ b.textContent = 'ত্রুটি: ' + msg + ' (Line ' + line + ')'; b.classList.add('show'); }
-  };
+window.onerror = function(msg, src, line){
+  var b = document.getElementById('errBar');
+  if(b){ b.textContent = 'ত্রুটি: ' + msg + ' (Line ' + line + ')'; b.classList.add('show'); }
+};
 
-  function emptyState(){
-    return {khata:[], bin:[], logs:[], stock:[], notes:[], recharge:[], sms:[], call:[], reminder:[], card:[], billLocked:true};
-  }
+function emptyState(){
+  return {khata:[], bin:[], logs:[], stock:[], notes:[], recharge:[], sms:[], call:[], reminder:[], card:[], billLocked:true};
+}
 
-  function loadState(){
-    var s = emptyState();
-    try{
-      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if(raw && typeof raw === 'object'){
-        for(var k in s){
-          if(Object.prototype.hasOwnProperty.call(raw, k)) s[k] = raw[k];
-        }
-      }
-    }catch(e){}
-    return s;
-  }
-
-  var state = loadState();
-
-  function toast(msg){
-    var el = document.getElementById('toast');
-    if(!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function(){ el.classList.remove('show'); }, 1800);
-  }
-
-  function save(msg){
-    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
-    render();
-    if(msg) toast(msg);
-  }
-
-  function log(text){
-    state.logs.unshift({text:text, time:new Date().toLocaleString('bn-BD')});
-    state.logs = state.logs.slice(0,120);
-  }
-
-  function fmt(n){ return '৳ ' + Number(n || 0).toLocaleString('bn-BD'); }
-  function esc(s){
-    return String(s || '').replace(/[&<>"']/g, function(m){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
-    });
-  }
-
-  function render(){
-    var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-    var tf = document.getElementById('typeFilter').value;
-    var pabo = 0, debo = 0, i;
-    for(i=0;i<state.khata.length;i++){
-      var k = state.khata[i];
-      if(k.type === 'pabo') pabo += Number(k.balance || 0);
-      else debo += Number(k.balance || 0);
-    }
-    document.getElementById('sumPabo').textContent = fmt(pabo);
-    document.getElementById('sumDebo').textContent = fmt(debo);
-    document.getElementById('sumNet').textContent = fmt(pabo - debo);
-    document.getElementById('binCount').textContent = state.bin.length;
-
-    var rows = [];
-    for(i=0;i<state.khata.length;i++){
-      var item = state.khata[i];
-      var okType = (tf === 'all' || item.type === tf);
-      var okQ = (!q || String(item.name||'').toLowerCase().indexOf(q) > -1 || String(item.phone||'').indexOf(q) > -1);
-      if(okType && okQ){
-        rows.push(
-          '<div class="card">' +
-            '<div class="card-main" data-action="history" data-id="' + esc(item.id) + '">' +
-              '<div style="font-weight:700">' + esc(item.name) + ' <span class="badge ' + item.type + '">' + (item.type==='pabo'?'পাবো':'দেবো') + '</span></div>' +
-              '<div style="font-size:12px;color:#6b7280">' + esc(item.phone||'নম্বর নেই') + ' • হিস্ট্রি দেখুন</div>' +
-            '</div>' +
-            '<div style="text-align:right">' +
-              '<div style="font-weight:800;color:' + (item.type==='pabo'?'#15803d':'#b91c1c') + '">' + fmt(item.balance) + '</div>' +
-              '<button type="button" class="btn btn-sm btn-red" style="margin-top:6px" data-action="delKhata" data-id="' + esc(item.id) + '">ডিলিট</button>' +
-            '</div>' +
-          '</div>'
-        );
+function loadState(){
+  var s = emptyState();
+  try{
+    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(raw && typeof raw === 'object'){
+      for(var k in s){
+        if(Object.prototype.hasOwnProperty.call(raw, k)) s[k] = raw[k];
       }
     }
-    document.getElementById('khataList').innerHTML = rows.length ? rows.join('') : '<div class="card" style="justify-content:center;color:#6b7280">কোনো খাতা নেই। "+ নতুন যোগ করুন" চাপুন।</div>';
+  }catch(e){}
+  return s;
+}
+
+var state = loadState();
+
+function toast(msg){
+  var el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+}
+
+function save(msg){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  render();
+  if(msg) toast(msg);
+}
+
+function addLog(text){
+  state.logs.unshift({text:text, time:new Date().toLocaleString('bn-BD')});
+  state.logs = state.logs.slice(0,120);
+}
+
+function fmt(n){ return '৳ ' + Number(n || 0).toLocaleString('bn-BD'); }
+function esc(s){
+  return String(s || '').replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
+
+function render(){
+  var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  var tf = document.getElementById('typeFilter').value;
+  var pabo = 0, debo = 0, i;
+  for(i=0;i<state.khata.length;i++){
+    var k = state.khata[i];
+    if(k.type === 'pabo') pabo += Number(k.balance || 0);
+    else debo += Number(k.balance || 0);
   }
+  document.getElementById('sumPabo').textContent = fmt(pabo);
+  document.getElementById('sumDebo').textContent = fmt(debo);
+  document.getElementById('sumNet').textContent = fmt(pabo - debo);
+  document.getElementById('binCount').textContent = state.bin.length;
 
-  function closeModal(){ document.getElementById('modalBg').classList.remove('open'); }
+  var rows = [];
+  for(i=0;i<state.khata.length;i++){
+    var item = state.khata[i];
+    var okType = (tf === 'all' || item.type === tf);
+    var okQ = (!q || String(item.name||'').toLowerCase().indexOf(q) > -1 || String(item.phone||'').indexOf(q) > -1);
+    if(okType && okQ){
+      rows.push(
+        '<div class="card">' +
+          '<div class="card-main" onclick="openHistory(\'' + esc(item.id) + '\')">' +
+            '<div style="font-weight:700">' + esc(item.name) + ' <span class="badge ' + item.type + '">' + (item.type==='pabo'?'পাবো':'দেবো') + '</span></div>' +
+            '<div style="font-size:12px;color:#6b7280">' + esc(item.phone||'নম্বর নেই') + ' • হিস্ট্রি দেখুন</div>' +
+          '</div>' +
+          '<div style="text-align:right">' +
+            '<div style="font-weight:800;color:' + (item.type==='pabo'?'#15803d':'#b91c1c') + '">' + fmt(item.balance) + '</div>' +
+            '<button type="button" class="btn btn-sm btn-red" style="margin-top:6px" onclick="delKhata(\'' + esc(item.id) + '\')">ডিলিট</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+  }
+  document.getElementById('khataList').innerHTML = rows.length ? rows.join('') : '<div class="card" style="justify-content:center;color:#6b7280">কোনো খাতা নেই। "+ নতুন যোগ করুন" চাপুন।</div>';
+}
 
-  function openModal(id){
-    document.getElementById('modalTitle').textContent = TITLES[id] || 'অপশন';
-    var body = document.getElementById('modalBody');
-    var html = '';
+function showModal(title, html){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  var bg = document.getElementById('modalBg');
+  bg.classList.add('open');
+  bg.style.display = 'flex';
+}
 
-    if(id === 'addKhata'){
-      html = '<form id="formKhata" style="display:grid;gap:10px">' +
-        '<input id="kName" required placeholder="নাম">' +
-        '<input id="kPhone" placeholder="মোবাইল নম্বর">' +
-        '<select id="kType"><option value="pabo">বাকি পাবো</option><option value="debo">বাকি দেবো</option></select>' +
-        '<input id="kAmt" type="number" min="0" value="0" placeholder="শুরুর টাকা">' +
-        '<button type="submit" class="btn">সেভ করুন</button>' +
-      '</form>';
-    } else if(id === 'bin'){
-      if(!state.bin.length) html = '<div style="color:#6b7280">রিসাইকেল বিন খালি</div>';
-      else {
-        for(var i=0;i<state.bin.length;i++){
-          var b = state.bin[i];
-          var label = b.kind==='khata' ? b.data.name : (b.kind==='tx' ? (b.khataName||'')+' লেনদেন' : String(b.data||''));
-          html += '<div class="history-item"><div><b>' + esc(label) + '</b><div style="font-size:11px;color:#6b7280">' + esc(b.deletedAt) + '</div></div>' +
-            '<div style="display:flex;gap:6px"><button type="button" class="btn btn-sm" data-action="restoreBin" data-index="' + i + '">ফিরিয়ে আনুন</button>' +
-            '<button type="button" class="btn btn-sm btn-red" data-action="permBin" data-index="' + i + '">স্থায়ী ডিলিট</button></div></div>';
-        }
-      }
-    } else if(id === 'log'){
-      if(!state.logs.length) html = '<div style="color:#6b7280">কোনো লগ নেই</div>';
-      else {
-        for(var j=0;j<state.logs.length;j++){
-          html += '<div class="history-item"><div>' + esc(state.logs[j].text) + '<div style="font-size:11px;color:#6b7280">' + esc(state.logs[j].time) + '</div></div></div>';
-        }
-      }
-    } else if(id === 'cash'){
-      var notes = [1000,500,200,100,50,20,10,5,2,1];
-      for(var n=0;n<notes.length;n++){
-        html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>৳ ' + notes[n] + '</b><input type="number" min="0" data-note="' + notes[n] + '" style="width:110px" placeholder="নোট সংখ্যা"></div>';
-      }
-      html += '<div style="font-size:18px;font-weight:800;margin-top:10px">মোট: <span id="cashTotal">৳ ০</span></div>';
-    } else if(id === 'bill'){
-      html = '<p>বিল পেমেন্ট বর্তমানে <b>' + (state.billLocked?'লক':'আনলক') + '</b> আছে।</p><button type="button" class="btn" data-action="toggleBill">' + (state.billLocked?'আনলক করুন':'লক করুন') + '</button>';
-    } else if(id === 'backup'){
-      html = '<textarea id="backupBox" rows="6" readonly>' + esc(JSON.stringify(state)) + '</textarea>' +
-        '<button type="button" class="btn" style="margin-top:8px" data-action="copyBackup">ব্যাকআপ কপি করুন</button>' +
-        '<textarea id="restoreBox" rows="3" style="margin-top:10px" placeholder="ব্যাকআপ JSON পেস্ট করুন..."></textarea>' +
-        '<button type="button" class="btn btn-gray" style="margin-top:8px" data-action="restoreBackup">ব্যাকআপ রিস্টোর করুন</button>';
-    } else if(id === 'group'){
-      var has = false;
-      for(var g=0;g<state.khata.length;g++){
-        if(state.khata[g].type==='pabo' && Number(state.khata[g].balance||0)>0){
-          has = true;
-          html += '<div class="history-item"><span>' + esc(state.khata[g].name) + ' — <b>' + fmt(state.khata[g].balance) + '</b></span><a class="btn btn-sm" href="tel:' + esc(state.khata[g].phone||'') + '">কল</a></div>';
-        }
-      }
-      if(!has) html = '<div style="color:#6b7280">তাগাদা দেওয়ার মতো কেউ নেই</div>';
-    } else {
-      var list = state[id] || [];
-      html = '<form id="formSimple" data-bucket="' + esc(id) + '" style="display:grid;gap:8px;margin-bottom:12px"><input id="sText" required placeholder="নতুন এন্ট্রি লিখুন..."><button type="submit" class="btn">যোগ করুন</button></form>';
-      if(!list.length) html += '<div style="color:#6b7280">কোনো এন্ট্রি নেই</div>';
-      else {
-        for(var m=0;m<list.length;m++){
-          html += '<div class="history-item"><span>' + esc(list[m]) + '</span><button type="button" class="btn btn-sm btn-red" data-action="delSimple" data-bucket="' + esc(id) + '" data-index="' + m + '">ডিলিট</button></div>';
-        }
+function closeModal(){
+  var bg = document.getElementById('modalBg');
+  bg.classList.remove('open');
+  bg.style.display = 'none';
+}
+
+function openModal(id){
+  var html = '';
+  if(id === 'addKhata'){
+    html = '<form onsubmit="addKhata(event)" style="display:grid;gap:10px">' +
+      '<input id="kName" required placeholder="নাম">' +
+      '<input id="kPhone" placeholder="মোবাইল নম্বর">' +
+      '<select id="kType"><option value="pabo">বাকি পাবো</option><option value="debo">বাকি দেবো</option></select>' +
+      '<input id="kAmt" type="number" min="0" value="0" placeholder="শুরুর টাকা">' +
+      '<button type="submit" class="btn">সেভ করুন</button>' +
+    '</form>';
+  } else if(id === 'bin'){
+    if(!state.bin.length) html = '<div style="color:#6b7280">রিসাইকেল বিন খালি</div>';
+    else {
+      for(var i=0;i<state.bin.length;i++){
+        var b = state.bin[i];
+        var label = b.kind==='khata' ? b.data.name : (b.kind==='tx' ? (b.khataName||'')+' লেনদেন' : String(b.data||''));
+        html += '<div class="history-item"><div><b>' + esc(label) + '</b><div style="font-size:11px;color:#6b7280">' + esc(b.deletedAt) + '</div></div>' +
+          '<div style="display:flex;gap:6px"><button type="button" class="btn btn-sm" onclick="restoreBin(' + i + ')">ফিরিয়ে আনুন</button>' +
+          '<button type="button" class="btn btn-sm btn-red" onclick="permBin(' + i + ')">স্থায়ী ডিলিট</button></div></div>';
       }
     }
-
-    body.innerHTML = html;
-    document.getElementById('modalBg').classList.add('open');
-  }
-
-  function openHistory(id){
-    var k = null, i;
-    for(i=0;i<state.khata.length;i++){ if(state.khata[i].id === id){ k = state.khata[i]; break; } }
-    if(!k) return;
-    k.history = k.history || [];
-    var rows = '';
-    for(i=0;i<k.history.length;i++){
-      var h = k.history[i];
-      rows += '<div class="history-item"><div><b>' + (h.kind==='add'?'+':'-') + ' ' + fmt(h.amount) + '</b> — ' + esc(h.note||'লেনদেন') + '<div style="font-size:11px;color:#6b7280">' + esc(h.time) + '</div></div>' +
-        '<button type="button" class="btn btn-sm btn-red" data-action="delTx" data-khata="' + esc(k.id) + '" data-tx="' + esc(h.id) + '">মুছুন</button></div>';
+  } else if(id === 'log'){
+    if(!state.logs.length) html = '<div style="color:#6b7280">কোনো লগ নেই</div>';
+    else {
+      for(var j=0;j<state.logs.length;j++){
+        html += '<div class="history-item"><div>' + esc(state.logs[j].text) + '<div style="font-size:11px;color:#6b7280">' + esc(state.logs[j].time) + '</div></div></div>';
+      }
     }
-    document.getElementById('modalTitle').textContent = k.name + ' — হিস্ট্রি';
-    document.getEleme
+  } else if(id === 'cash'){
+    var notes = [1000,500,200,100,50,20,10,5,2,1];
+    for(var n=0;n<notes.length;n++){
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>৳ ' + notes[n] + '</b><input type="number" min="0" data-note="' + notes[n] + '" oninput="calcCash()" style="width:110px" placeholder="নোট সংখ্যা"></div>';
+    }
+    html += '<div style="font-size:18px;font-weight:800;margin-top:10px">মোট: <span id="cashTotal">৳ ০</span></div>';
+  } else if(id === 'bill'){
+    html = '<p>বিল পেমেন্ট বর্তমানে <b>' + (state.billLocked?'লক':'আনলক') + '</b> আছে।</p><button type="button" class="btn" onclick="toggleBill()">' + (state.billLocked?'আনলক করুন':'লক করুন') + '</button>';
+  } else if(id === 'backup'){
+    html = '<textarea id="backupBox" rows="6" readonly>' + esc(JSON.stringify(state)) + '</textarea>' +
+      '<button type="button" class="btn" style="margin-top:8px" onclick="copyBackup()">ব্যাকআপ কপি করুন</button>' +
+      '<textarea id="restoreBox" rows="3" style="margin-top:10px" placeholder="ব্যাকআপ JSON পেস্ট করুন..."></textarea>' +
+      '<button type="button" class="btn btn-gray" style="margin-top:8px" onclick="restoreBackup()">ব্যাকআপ রিস্টোর করুন</button>';
+  } else if(id === 'group'){
+    var has = false;
+    for(var g=0;g<state.khata.length;g++){
+      if(state.khata[g].type==='pabo' && Number(state.khata[g].balance||0)>0){
+        has = true;
+        html += '<div class="history-item"><span>' + esc(state.khata[g].name) + ' — <b>' + fmt(state.khata[g].balance) + '</b></span><a class="btn btn-sm" href="tel:' + esc(state.khata[g].phone||'') + '">কল</a></div>';
+      }
+    }
+    if(!has) html = '<div style="color:#6b7280">তাগাদা দেওয়ার মতো কেউ নেই</div>';
+  } else {
+    var list = state[id] || [];
+    html = '<form onsubmit="addSimple(event,\'' + esc(id) + '\')" style="display:grid;gap:8px;margin-bottom:12px"><input id="sText" required placeholder="নতুন এন্ট্রি লিখুন..."><button type="submit" class="btn">যোগ করুন</button></form>';
+    if(!list.length) html += '<div style="color:#6b7280">কোনো এন্ট্রি নেই</div>';
+    else {
+      for(var m=0;m<list.length;m++){
+        html += '<div class="history-item"><span>' + esc(list[m]) + '</span><button type="button" class="btn btn-sm btn-red" onclick="delSimple(\'' + esc(id) + '\',' + m + ')">ডিলিট</button></div>';
+      }
+    }
+  }
+  showModal(TITLES[id] || 'অপশন', html);
+}
+
+function addKhata(e){
+  e.preventDefault();
+  var name = document.getElementById('kName').value.trim();
+  var phone = document.getElementById('kPhone').value.trim();
+  var type = document.getElementById('kType').value;
+  var bal = Number(document.getElementById('kAmt').value || 0);
+  state.khata.unshift({
+    id:String(Date.now()+Math.random()), name:name, phone:phone, type:type, balance:bal,
+    history: bal ? [{id:String(Date.now()+1), kind:'add', amount:bal, note:'শুরুর হিসাব', time:new Date().toLocaleString('bn-BD')}] : []
+  });
+  addLog('নতুন খাতা: ' + name);
+  save('খাতা যোগ হয়েছে');
+  closeModal();
+}
+
+function delKhata(id){
+  for(var i=0;i<state.khata.length;i++){
+    if(state.khata[i].id === id){
+      var rm = state.khata.splice(i,1)[0];
+      state.bin.unshift({kind:'khata', deletedAt:new Date().toLocaleString('bn-BD'), data:rm});
+      addLog('খাতা ডিলিট: ' + rm.name);
+      save('খাতা রিসাইকেল বিনে গেছে');
+      break;
+    }
+  }
+}
+
+function openHistory(id){
+  var k = null, i;
+  for(i=0;i<state.khata.length;i++){ if(state.kh
