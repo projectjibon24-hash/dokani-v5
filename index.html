@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#0f766e">
 <style>
   *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-  body{margin:0;background:#f4f6f5;color:#111827;padding-bottom:92px}
+  body{margin:0;background:#f4f6f5;color:#111827;padding-bottom:96px}
+  .err-bar{display:none;background:#991b1b;color:#fff;padding:8px 12px;font-size:12px;font-weight:700}
+  .err-bar.show{display:block}
   .header{background:#0f766e;color:#fff;padding:16px;border-bottom-left-radius:18px;border-bottom-right-radius:18px}
   .top-row{display:flex;align-items:center;gap:12px}
   .logo{width:42px;height:42px;border-radius:10px;background:#fff;color:#0f766e;display:grid;place-items:center;font-weight:800;font-size:20px}
@@ -34,20 +36,21 @@
   .card-main{flex:1;cursor:pointer}
   .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
   .pabo{background:#dcfce7;color:#166534}.debo{background:#fee2e2;color:#991b1b}
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:60}
-  .modal-bg.open{display:flex}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:100;pointer-events:none}
+  .modal-bg.open{display:flex;pointer-events:auto}
   .modal{background:#fff;width:100%;max-height:86vh;overflow:auto;border-top-left-radius:20px;border-top-right-radius:20px;padding:16px}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .history-item{border-bottom:1px solid #e5e7eb;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 16px;z-index:40}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 16px;z-index:50}
   .nav-btn{border:0;background:transparent;font-weight:700;color:#0f766e;cursor:pointer;padding:6px}
   .fab{transform:translateY(-14px);padding:12px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(15,118,110,.35)}
-  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s}
   .toast.show{opacity:1}
 </style>
 </head>
 <body>
 
+<div class="err-bar" id="errBar"></div>
 <div class="toast" id="toast"></div>
 
 <div class="header">
@@ -66,7 +69,7 @@
 </div>
 
 <div class="wrap">
-  <button type="button" class="banner" onclick="openModal('bin')">
+  <button type="button" class="banner" data-action="modal" data-target="bin">
     <div class="banner-icon">
       <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
     </div>
@@ -77,55 +80,55 @@
   </button>
 
   <div class="grid" id="toolsGrid">
-    <button type="button" class="tool" onclick="openModal('stock')">
+    <button type="button" class="tool" data-action="modal" data-target="stock">
       <div class="circle" style="background:#fee2e2;color:#b91c1c"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
       <span>স্টক হিসাব</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('notes')">
+    <button type="button" class="tool" data-action="modal" data-target="notes">
       <div class="circle" style="background:#fef3c7;color:#b45309"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
       <span>ব্যবসার নোট</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('recharge')">
+    <button type="button" class="tool" data-action="modal" data-target="recharge">
       <div class="circle" style="background:#dcfce7;color:#15803d"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
       <span>রিচার্জ</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('bill')">
+    <button type="button" class="tool" data-action="modal" data-target="bill">
       <div class="circle" style="background:#ffe4e6;color:#be123c"><svg viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2-3-2z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></div>
       <span>বিল পেমেন্ট</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('cash')">
+    <button type="button" class="tool" data-action="modal" data-target="cash">
       <div class="circle" style="background:#d1fae5;color:#047857"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h2"/><path d="M14 10h2"/><path d="M8 14h2"/><path d="M14 14h2"/><path d="M8 18h8"/></svg></div>
       <span>টাকা গণনা</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('group')">
+    <button type="button" class="tool" data-action="modal" data-target="group">
       <div class="circle" style="background:#fef9c3;color:#a16207"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div>
       <span>গ্রুপ তাগাদা</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('backup')">
+    <button type="button" class="tool" data-action="modal" data-target="backup">
       <div class="circle" style="background:#e0f2fe;color:#0369a1"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M12 12v6"/><path d="M9 15l3-3 3 3"/></svg></div>
       <span>ব্যাকআপ</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('sms')">
+    <button type="button" class="tool" data-action="modal" data-target="sms">
       <div class="circle" style="background:#fce7f3;color:#be185d"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div>
       <span>মেসেজ</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('call')">
+    <button type="button" class="tool" data-action="modal" data-target="call">
       <div class="circle" style="background:#ffedd5;color:#c2410c"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
       <span>ভয়েস কল</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('reminder')">
+    <button type="button" class="tool" data-action="modal" data-target="reminder">
       <div class="circle" style="background:#fee2e2;color:#dc2626"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
       <span>রিমাইন্ডার</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('card')">
+    <button type="button" class="tool" data-action="modal" data-target="card">
       <div class="circle" style="background:#fef3c7;color:#92400e"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
       <span>বাকির কার্ড</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('log')">
+    <button type="button" class="tool" data-action="modal" data-target="log">
       <div class="circle" style="background:#dcfce7;color:#166534"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
       <span>এক্টিভিটি লগ</span>
     </button>
-    <button type="button" class="tool" onclick="openModal('bin')">
+    <button type="button" class="tool" data-action="modal" data-target="bin">
       <div class="circle" style="background:#ede9fe;color:#6d28d9"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></div>
       <span>রিসাইকেল বিন</span>
     </button>
@@ -133,12 +136,12 @@
 
   <div class="section-head">
     <h3 style="margin:0;font-size:16px">বাকি পাবো ও দেবো তালিকা</h3>
-    <button type="button" class="btn btn-sm" onclick="openModal('addKhata')">+ নতুন যোগ করুন</button>
+    <button type="button" class="btn btn-sm" data-action="modal" data-target="addKhata">+ নতুন যোগ করুন</button>
   </div>
 
   <div class="filter-row">
-    <input id="searchInput" placeholder="নাম বা মোবাইল নম্বর খুঁজুন..." oninput="renderKhata()">
-    <select id="typeFilter" onchange="renderKhata()" style="width:120px">
+    <input id="searchInput" placeholder="নাম বা মোবাইল নম্বর খুঁজুন...">
+    <select id="typeFilter" style="width:120px">
       <option value="all">সবাই</option>
       <option value="pabo">পাবো</option>
       <option value="debo">দেবো</option>
@@ -149,230 +152,211 @@
 </div>
 
 <div class="nav">
-  <button type="button" class="nav-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">হোম</button>
-  <button type="button" class="btn fab" onclick="openModal('addKhata')">নতুন খাতা</button>
-  <button type="button" class="nav-btn" onclick="openModal('bin')">বিন (<span id="binCount">0</span>)</button>
+  <button type="button" class="nav-btn" data-action="home">হোম</button>
+  <button type="button" class="btn fab" data-action="modal" data-target="addKhata">নতুন খাতা</button>
+  <button type="button" class="nav-btn" data-action="modal" data-target="bin">বিন (<span id="binCount">0</span>)</button>
 </div>
 
-<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+<div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="modal-head">
       <h3 id="modalTitle" style="margin:0"></h3>
-      <button type="button" class="btn btn-sm btn-gray" onclick="closeModal()">বন্ধ</button>
+      <button type="button" class="btn btn-sm btn-gray" data-action="closeModal">বন্ধ</button>
     </div>
     <div id="modalBody"></div>
   </div>
 </div>
 
 <script>
-const KEY = 'dokani_v5_final_state_v1';
-const TITLES = {
-  addKhata:'নতুন খাতা যোগ', stock:'স্টক হিসাব', notes:'ব্যবসার নোট', recharge:'রিচার্জ',
-  bill:'বিল পেমেন্ট', cash:'টাকা গণনা', group:'গ্রুপ তাগাদা', backup:'ব্যাকআপ',
-  sms:'মেসেজ', call:'ভয়েস কল', reminder:'রিমাইন্ডার', card:'বাকির কার্ড',
-  log:'এক্টিভিটি লগ', bin:'রিসাইকেল বিন'
-};
-
-let state = loadState();
-
-function loadState(){
-  const base = {
-    khata:[], bin:[], logs:[], stock:[], notes:[],
-    recharge:[], sms:[], call:[], reminder:[], card:[],
-    billLocked:true
+(function(){
+  const KEY = 'dokani_v5_del_state_v1';
+  const TITLES = {
+    addKhata:'নতুন খাতা যোগ', stock:'স্টক হিসাব', notes:'ব্যবসার নোট', recharge:'রিচার্জ',
+    bill:'বিল পেমেন্ট', cash:'টাকা গণনা', group:'গ্রুপ তাগাদা', backup:'ব্যাকআপ',
+    sms:'মেসেজ', call:'ভয়েস কল', reminder:'রিমাইন্ডার', card:'বাকির কার্ড',
+    log:'এক্টিভিটি লগ', bin:'রিসাইকেল বিন'
   };
-  try{
-    const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if(raw && typeof raw === 'object'){
-      Object.keys(base).forEach(k => {
-        if(Array.isArray(base[k])) base[k] = Array.isArray(raw[k]) ? raw[k] : [];
-        else base[k] = raw[k] !== false;
-      });
+
+  window.addEventListener('error', function(e){
+    const bar = document.getElementById('errBar');
+    if(bar){
+      bar.textContent = 'ত্রুটি: ' + (e.message || 'JS Error');
+      bar.classList.add('show');
     }
-  }catch(_){}
-  return base;
-}
-
-function showToast(msg){
-  const el = document.getElementById('toast');
-  if(!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
-}
-
-function save(msg){
-  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(_){}
-  renderKhata();
-  if(msg) showToast(msg);
-}
-
-function addLog(text){
-  state.logs.unshift({id:String(Date.now()+Math.random()), text, time:new Date().toLocaleString('bn-BD')});
-  state.logs = state.logs.slice(0,120);
-}
-
-function fmt(n){ return '৳ ' + Number(n||0).toLocaleString('bn-BD'); }
-
-function esc(s){
-  return String(s||'').replace(/[&<>"']/g, m => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[m]));
-}
-
-function renderKhata(){
-  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-  const tf = document.getElementById('typeFilter').value;
-  let pabo = 0, debo = 0;
-  state.khata.forEach(k => {
-    const bal = Number(k.balance || 0);
-    if(k.type === 'pabo') pabo += bal;
-    else debo += bal;
-  });
-  document.getElementById('sumPabo').textContent = fmt(pabo);
-  document.getElementById('sumDebo').textContent = fmt(debo);
-  document.getElementById('sumNet').textContent = fmt(pabo - debo);
-  document.getElementById('binCount').textContent = state.bin.length;
-
-  const list = state.khata.filter(k => {
-    const matchType = tf === 'all' || k.type === tf;
-    const matchQ = !q || (k.name||'').toLowerCase().includes(q) || (k.phone||'').includes(q);
-    return matchType && matchQ;
   });
 
-  const box = document.getElementById('khataList');
-  if(!list.length){
-    box.innerHTML = '<div class="card" style="justify-content:center;color:#6b7280">কোনো খাতা নেই। "+ নতুন যোগ করুন" চাপুন।</div>';
-    return;
+  function loadState(){
+    const base = {
+      khata:[], bin:[], logs:[], stock:[], notes:[],
+      recharge:[], sms:[], call:[], reminder:[], card:[],
+      billLocked:true
+    };
+    try{
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(raw && typeof raw === 'object'){
+        Object.keys(base).forEach(k => {
+          if(Array.isArray(base[k])) base[k] = Array.isArray(raw[k]) ? raw[k] : [];
+          else base[k] = raw[k] !== false;
+        });
+      }
+    }catch(_){}
+    return base;
   }
 
-  box.innerHTML = list.map(k => `
-    <div class="card">
-      <div class="card-main" onclick="openKhataHistory('${k.id}')">
-        <div style="font-weight:700">${esc(k.name)} <span class="badge ${k.type}">${k.type==='pabo'?'পাবো':'দেবো'}</span></div>
-        <div style="font-size:12px;color:#6b7280">${esc(k.phone||'নম্বর নেই')} • হিস্ট্রি দেখুন</div>
-      </div>
-      <div style="text-align:right">
-        <div style="font-weight:800;color:${k.type==='pabo'?'#15803d':'#b91c1c'}">${fmt(k.balance)}</div>
-        <button type="button" class="btn btn-sm btn-red" style="margin-top:6px" onclick="deleteKhata('${k.id}')">ডিলিট</button>
-      </div>
-    </div>
-  `).join('');
-}
+  let state = loadState();
 
-function deleteKhata(id){
-  const idx = state.khata.findIndex(x => x.id === id);
-  if(idx === -1) return;
-  const item = state.khata.splice(idx,1)[0];
-  state.bin.unshift({kind:'khata', deletedAt:new Date().toLocaleString('bn-BD'), data:item});
-  addLog(`খাতা ডিলিট (বিনে গেছে): ${item.name}`);
-  save('খাতা রিসাইকেল বিনে গেছে');
-}
+  function showToast(msg){
+    const el = document.getElementById('toast');
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+  }
 
-function openKhataHistory(id){
-  const k = state.khata.find(x => x.id === id);
-  if(!k) return;
-  document.getElementById('modalTitle').textContent = `${k.name} — হিস্ট্রি`;
-  document.getElementById('modalBody').innerHTML = `
-    <div style="margin-bottom:10px">বর্তমান হিসাব: <b>${fmt(k.balance)}</b> (${k.type==='pabo'?'পাবো':'দেবো'})</div>
-    <form onsubmit="addTx(event,'${k.id}')" style="display:grid;gap:8px;margin-bottom:14px">
-      <select id="txKind">
-        <option value="add">বাকি/হিসাব যোগ (+)</option>
-        <option value="pay">পরিশোধ/কমান (-)</option>
-      </select>
-      <input id="txAmt" type="number" min="1" required placeholder="টাকার পরিমাণ">
-      <input id="txNote" placeholder="বিবরণ (যেমন: চাল, চিনি, নগদ)">
-      <button type="submit" class="btn">লেনদেন সেভ করুন</button>
-    </form>
-    <div>
-      ${(k.history||[]).map(h => `
+  function save(msg){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(_){}
+    renderKhata();
+    if(msg) showToast(msg);
+  }
+
+  function addLog(text){
+    state.logs.unshift({id:String(Date.now()+Math.random()), text, time:new Date().toLocaleString('bn-BD')});
+    state.logs = state.logs.slice(0,120);
+  }
+
+  function fmt(n){ return '৳ ' + Number(n||0).toLocaleString('bn-BD'); }
+  function esc(s){
+    return String(s||'').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
+
+  function renderKhata(){
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const tf = document.getElementById('typeFilter').value;
+    let pabo = 0, debo = 0;
+    state.khata.forEach(k => {
+      const bal = Number(k.balance || 0);
+      if(k.type === 'pabo') pabo += bal;
+      else debo += bal;
+    });
+    document.getElementById('sumPabo').textContent = fmt(pabo);
+    document.getElementById('sumDebo').textContent = fmt(debo);
+    document.getElementById('sumNet').textContent = fmt(pabo - debo);
+    document.getElementById('binCount').textContent = state.bin.length;
+
+    const list = state.khata.filter(k => {
+      const matchType = tf === 'all' || k.type === tf;
+      const matchQ = !q || (k.name||'').toLowerCase().includes(q) || (k.phone||'').includes(q);
+      return matchType && matchQ;
+    });
+
+    const box = document.getElementById('khataList');
+    if(!list.length){
+      box.innerHTML = '<div class="card" style="justify-content:center;color:#6b7280">কোনো খাতা নেই। "+ নতুন যোগ করুন" চাপুন।</div>';
+      return;
+    }
+
+    box.innerHTML = list.map(k => `
+      <div class="card">
+        <div class="card-main" data-action="history" data-id="${esc(k.id)}">
+          <div style="font-weight:700">${esc(k.name)} <span class="badge ${k.type}">${k.type==='pabo'?'পাবো':'দেবো'}</span></div>
+          <div style="font-size:12px;color:#6b7280">${esc(k.phone||'নম্বর নেই')} • হিস্ট্রি দেখুন</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;color:${k.type==='pabo'?'#15803d':'#b91c1c'}">${fmt(k.balance)}</div>
+          <button type="button" class="btn btn-sm btn-red" style="margin-top:6px" data-action="delKhata" data-id="${esc(k.id)}">ডিলিট</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function closeModal(){
+    document.getElementById('modalBg').classList.remove('open');
+  }
+
+  function openModal(id){
+    document.getElementById('modalTitle').textContent = TITLES[id] || 'অপশন';
+    const body = document.getElementById('modalBody');
+
+    if(id === 'addKhata'){
+      body.innerHTML = `<form id="formKhata" style="display:grid;gap:10px">
+        <input id="kName" required placeholder="নাম">
+        <input id="kPhone" placeholder="মোবাইল নম্বর">
+        <select id="kType"><option value="pabo">বাকি পাবো</option><option value="debo">বাকি দেবো</option></select>
+        <input id="kAmt" type="number" min="0" value="0" placeholder="শুরুর টাকা">
+        <button type="submit" class="btn">সেভ করুন</button>
+      </form>`;
+    } else if(id === 'bin'){
+      body.innerHTML = state.bin.length ? state.bin.map((b,i) => `
         <div class="history-item">
           <div>
-            <b>${h.kind==='add'?'+':'-'} ${fmt(h.amount)}</b> — ${esc(h.note||'লেনদেন')}
-            <div style="font-size:11px;color:#6b7280">${esc(h.time)}</div>
+            <b>${b.kind==='khata'?esc(b.data.name):b.kind==='tx'?esc((b.khataName||'')+' লেনদেন'):esc(String(b.data||''))}</b>
+            <div style="font-size:11px;color:#6b7280">${esc(b.deletedAt)}</div>
           </div>
-          <button type="button" class="btn btn-sm btn-red" onclick="deleteTx('${k.id}','${h.id}')">মুছুন</button>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-sm" data-action="restoreBin" data-index="${i}">ফিরিয়ে আনুন</button>
+            <button type="button" class="btn btn-sm btn-red" data-action="permBin" data-index="${i}">স্থায়ী ডিলিট</button>
+          </div>
         </div>
-      `).join('') || '<div style="color:#6b7280">কোনো লেনদেন নেই</div>'}
-    </div>
-  `;
-  document.getElementById('modalBg').classList.add('open');
-}
+      `).join('') : '<div style="color:#6b7280">রিসাইকেল বিন খালি</div>';
+    } else if(id === 'log'){
+      body.innerHTML = state.logs.length ? state.logs.map(l =>
+        `<div class="history-item"><div>${esc(l.text)}<div style="font-size:11px;color:#6b7280">${esc(l.time)}</div></div></div>`
+      ).join('') : '<div style="color:#6b7280">কোনো লগ নেই</div>';
+    } else if(id === 'cash'){
+      const notes = [1000,500,200,100,50,20,10,5,2,1];
+      body.innerHTML = notes.map(n =>
+        `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <b>৳ ${n}</b>
+          <input type="number" min="0" data-note="${n}" style="width:110px" placeholder="নোট সংখ্যা">
+        </div>`
+      ).join('') + `<div style="font-size:18px;font-weight:800;margin-top:10px">মোট: <span id="cashTotal">৳ ০</span></div>`;
+    } else if(id === 'bill'){
+      body.innerHTML = `<p>বিল পেমেন্ট বর্তমানে <b>${state.billLocked?'লক':'আনলক'}</b> আছে।</p>
+        <button type="button" class="btn" data-action="toggleBill">${state.billLocked?'আনলক করুন':'লক করুন'}</button>`;
+    } else if(id === 'backup'){
+      const json = JSON.stringify(state);
+      body.innerHTML = `<textarea id="backupBox" rows="6" readonly>${esc(json)}</textarea>
+        <button type="button" class="btn" style="margin-top:8px" data-action="copyBackup">ব্যাকআপ কপি করুন</button>
+        <textarea id="restoreBox" rows="3" style="margin-top:10px" placeholder="ব্যাকআপ JSON এখানে পেস্ট করুন..."></textarea>
+        <button type="button" class="btn btn-gray" style="margin-top:8px" data-action="restoreBackup">ব্যাকআপ রিস্টোর করুন</button>`;
+    } else if(id === 'group'){
+      const debtors = state.khata.filter(k=>k.type==='pabo'&&Number(k.balance||0)>0);
+      body.innerHTML = debtors.length ? debtors.map(k =>
+        `<div class="history-item"><span>${esc(k.name)} — <b>${fmt(k.balance)}</b></span><a class="btn btn-sm" href="tel:${esc(k.phone||'')}">কল</a></div>`
+      ).join('') : '<div style="color:#6b7280">তাগাদা দেওয়ার মতো কেউ নেই</div>';
+    } else {
+      const list = state[id] || [];
+      body.innerHTML = `<form id="formSimple" data-bucket="${esc(id)}" style="display:grid;gap:8px;margin-bottom:12px">
+        <input id="sText" required placeholder="নতুন এন্ট্রি লিখুন...">
+        <button type="submit" class="btn">যোগ করুন</button>
+      </form>` + (list.length ? list.map((item,idx) =>
+        `<div class="history-item"><span>${esc(item)}</span><button type="button" class="btn btn-sm btn-red" data-action="delSimple" data-bucket="${esc(id)}" data-index="${idx}">ডিলিট</button></div>`
+      ).join('') : '<div style="color:#6b7280">কোনো এন্ট্রি নেই</div>');
+    }
+    document.getElementById('modalBg').classList.add('open');
+  }
 
-function addTx(e, id){
-  e.preventDefault();
-  const k = state.khata.find(x => x.id === id);
-  if(!k) return;
-  const kind = document.getElementById('txKind').value;
-  const amount = Number(document.getElementById('txAmt').value);
-  const note = document.getElementById('txNote').value.trim();
-  k.balance = kind === 'add' ? Number(k.balance||0) + amount : Math.max(0, Number(k.balance||0) - amount);
-  k.history = k.history || [];
-  k.history.unshift({id:String(Date.now()+Math.random()), kind, amount, note, time:new Date().toLocaleString('bn-BD')});
-  addLog(`${k.name}: ${kind==='add'?'+':'-'} ${fmt(amount)} (${note||'লেনদেন'})`);
-  save('লেনদেন সংরক্ষিত হয়েছে');
-  openKhataHistory(id);
-}
-
-function deleteTx(kId, txId){
-  const k = state.khata.find(x => x.id === kId);
-  if(!k) return;
-  const idx = (k.history||[]).findIndex(h => h.id === txId);
-  if(idx === -1) return;
-  const removed = k.history.splice(idx,1)[0];
-  if(removed.kind === 'add') k.balance = Math.max(0, Number(k.balance||0) - Number(removed.amount||0));
-  else k.balance = Number(k.balance||0) + Number(removed.amount||0);
-  state.bin.unshift({kind:'tx', khataId:kId, khataName:k.name, deletedAt:new Date().toLocaleString('bn-BD'), data:removed});
-  addLog(`${k.name}-এর লেনদেন ডিলিট (বিনে গেছে)`);
-  save('লেনদেন বিনে গেছে');
-  openKhataHistory(kId);
-}
-
-function openModal(id){
-  document.getElementById('modalTitle').textContent = TITLES[id] || 'অপশন';
-  const body = document.getElementById('modalBody');
-
-  if(id === 'addKhata'){
-    body.innerHTML = `<form onsubmit="createKhata(event)" style="display:grid;gap:10px">
-      <input id="kName" required placeholder="নাম">
-      <input id="kPhone" placeholder="মোবাইল নম্বর">
-      <select id="kType"><option value="pabo">বাকি পাবো</option><option value="debo">বাকি দেবো</option></select>
-      <input id="kAmt" type="number" min="0" value="0" placeholder="শুরুর টাকা">
-      <button type="submit" class="btn">সেভ করুন</button>
-    </form>`;
-  } else if(id === 'bin'){
-    body.innerHTML = state.bin.length ? state.bin.map((b,i) => `
-      <div class="history-item">
-        <div>
-          <b>${b.kind==='khata'?esc(b.data.name):b.kind==='tx'?esc((b.khataName||'')+' লেনদেন'):esc(String(b.data||''))}</b>
-          <div style="font-size:11px;color:#6b7280">${esc(b.deletedAt)}</div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-sm" onclick="restoreBin(${i})">ফিরিয়ে আনুন</button>
-          <button type="button" class="btn btn-sm btn-red" onclick="permDeleteBin(${i})">স্থায়ী ডিলিট</button>
-        </div>
-      </div>
-    `).join('') : '<div style="color:#6b7280">রিসাইকেল বিন খালি</div>';
-  } else if(id === 'log'){
-    body.innerHTML = state.logs.length ? state.logs.map(l =>
-      `<div class="history-item"><div>${esc(l.text)}<div style="font-size:11px;color:#6b7280">${esc(l.time)}</div></div></div>`
-    ).join('') : '<div style="color:#6b7280">কোনো লগ নেই</div>';
-  } else if(id === 'cash'){
-    const notes = [1000,500,200,100,50,20,10,5,2,1];
-    body.innerHTML = notes.map(n =>
-      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <b>৳ ${n}</b>
-        <input type="number" min="0" data-note="${n}" oninput="calcCash()" style="width:110px" placeholder="নোট সংখ্যা">
-      </div>`
-    ).join('') + `<div style="font-size:18px;font-weight:800;margin-top:10px">মোট: <span id="cashTotal">৳ ০</span></div>`;
-  } else if(id === 'bill'){
-    body.innerHTML = `<p>বিল পেমেন্ট বর্তমানে <b>${state.billLocked?'লক':'আনলক'}</b> আছে।</p>
-      <button type="button" class="btn" onclick="toggleBill()">${state.billLocked?'আনলক করুন':'লক করুন'}</button>`;
-  } else if(id === 'backup'){
-    const json = JSON.stringify(state);
-    body.innerHTML = `<textarea id="backupBox" rows="6" readonly>${esc(json)}</textarea>
-      <button type="button" class="btn" style="margin-top:8px" onclick="copyBackup()">ব্যাকআপ কপি করুন</button>
-      <textarea id="restoreBox" rows="3" style="margin-top:10px" placeholder="ব্যাকআপ JSON এখানে পেস্ট করুন..."></textarea>
-      <button type="button" class="btn btn-gray" style="margin-top:8px" onclick="restoreBackup()">ব্যাকআপ রিস্টোর করুন</button>`;
- 
+  function openKhataHistory(id){
+    const k = state.khata.find(x => x.id === id);
+    if(!k) return;
+    document.getElementById('modalTitle').textContent = `${k.name} — হিস্ট্রি`;
+    document.getElementById('modalBody').innerHTML = `
+      <div style="margin-bottom:10px">বর্তমান হিসাব: <b>${fmt(k.balance)}</b> (${k.type==='pabo'?'পাবো':'দেবো'})</div>
+      <form id="formTx" data-khata="${esc(k.id)}" style="display:grid;gap:8px;margin-bottom:14px">
+        <select id="txKind">
+          <option value="add">বাকি/হিসাব যোগ (+)</option>
+          <option value="pay">পরিশোধ/কমান (-)</option>
+        </select>
+        <input id="txAmt" type="number" min="1" required placeholder="টাকার পরিমাণ">
+        <input id="txNote" placeholder="বিবরণ (যেমন: চাল, চিনি, নগদ)">
+        <button type="submit" class="btn">লেনদেন সেভ করুন</button>
+      </form>
+      <div>
+        ${(k.history||[]).map(h => `
+          <div class="history-item">
+            <div>
+              <b>${h.kind==='add'?'+':'-'} ${fmt(h.amount)}</b> — ${esc(h.note||'লেনদেন')}
+  
