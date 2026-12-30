@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>দোকানি অ্যাপ</title>
-<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f766e">
 <style>
   *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
@@ -36,8 +35,8 @@
   .card-main{flex:1;cursor:pointer}
   .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
   .pabo{background:#dcfce7;color:#166534}.debo{background:#fee2e2;color:#991b1b}
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:100;pointer-events:none}
-  .modal-bg.open{display:flex;pointer-events:auto}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:100}
+  .modal-bg.open{display:flex}
   .modal{background:#fff;width:100%;max-height:86vh;overflow:auto;border-top-left-radius:20px;border-top-right-radius:20px;padding:16px}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .history-item{border-bottom:1px solid #e5e7eb;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -169,194 +168,182 @@
 
 <script>
 (function(){
-  const KEY = 'dokani_v5_del_state_v1';
-  const TITLES = {
+  var KEY = 'dokani_v5_safe_v2';
+  var TITLES = {
     addKhata:'নতুন খাতা যোগ', stock:'স্টক হিসাব', notes:'ব্যবসার নোট', recharge:'রিচার্জ',
     bill:'বিল পেমেন্ট', cash:'টাকা গণনা', group:'গ্রুপ তাগাদা', backup:'ব্যাকআপ',
     sms:'মেসেজ', call:'ভয়েস কল', reminder:'রিমাইন্ডার', card:'বাকির কার্ড',
     log:'এক্টিভিটি লগ', bin:'রিসাইকেল বিন'
   };
 
-  window.addEventListener('error', function(e){
-    const bar = document.getElementById('errBar');
-    if(bar){
-      bar.textContent = 'ত্রুটি: ' + (e.message || 'JS Error');
-      bar.classList.add('show');
-    }
-  });
+  window.onerror = function(msg, src, line){
+    var b = document.getElementById('errBar');
+    if(b){ b.textContent = 'ত্রুটি: ' + msg + ' (Line ' + line + ')'; b.classList.add('show'); }
+  };
 
-  function loadState(){
-    const base = {
-      khata:[], bin:[], logs:[], stock:[], notes:[],
-      recharge:[], sms:[], call:[], reminder:[], card:[],
-      billLocked:true
-    };
-    try{
-      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if(raw && typeof raw === 'object'){
-        Object.keys(base).forEach(k => {
-          if(Array.isArray(base[k])) base[k] = Array.isArray(raw[k]) ? raw[k] : [];
-          else base[k] = raw[k] !== false;
-        });
-      }
-    }catch(_){}
-    return base;
+  function emptyState(){
+    return {khata:[], bin:[], logs:[], stock:[], notes:[], recharge:[], sms:[], call:[], reminder:[], card:[], billLocked:true};
   }
 
-  let state = loadState();
+  function loadState(){
+    var s = emptyState();
+    try{
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(raw && typeof raw === 'object'){
+        for(var k in s){
+          if(Object.prototype.hasOwnProperty.call(raw, k)) s[k] = raw[k];
+        }
+      }
+    }catch(e){}
+    return s;
+  }
 
-  function showToast(msg){
-    const el = document.getElementById('toast');
+  var state = loadState();
+
+  function toast(msg){
+    var el = document.getElementById('toast');
     if(!el) return;
     el.textContent = msg;
     el.classList.add('show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('show'); }, 1800);
   }
 
   function save(msg){
-    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(_){}
-    renderKhata();
-    if(msg) showToast(msg);
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+    render();
+    if(msg) toast(msg);
   }
 
-  function addLog(text){
-    state.logs.unshift({id:String(Date.now()+Math.random()), text, time:new Date().toLocaleString('bn-BD')});
+  function log(text){
+    state.logs.unshift({text:text, time:new Date().toLocaleString('bn-BD')});
     state.logs = state.logs.slice(0,120);
   }
 
-  function fmt(n){ return '৳ ' + Number(n||0).toLocaleString('bn-BD'); }
+  function fmt(n){ return '৳ ' + Number(n || 0).toLocaleString('bn-BD'); }
   function esc(s){
-    return String(s||'').replace(/[&<>"']/g, m => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[m]));
+    return String(s || '').replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
   }
 
-  function renderKhata(){
-    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-    const tf = document.getElementById('typeFilter').value;
-    let pabo = 0, debo = 0;
-    state.khata.forEach(k => {
-      const bal = Number(k.balance || 0);
-      if(k.type === 'pabo') pabo += bal;
-      else debo += bal;
-    });
+  function render(){
+    var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    var tf = document.getElementById('typeFilter').value;
+    var pabo = 0, debo = 0, i;
+    for(i=0;i<state.khata.length;i++){
+      var k = state.khata[i];
+      if(k.type === 'pabo') pabo += Number(k.balance || 0);
+      else debo += Number(k.balance || 0);
+    }
     document.getElementById('sumPabo').textContent = fmt(pabo);
     document.getElementById('sumDebo').textContent = fmt(debo);
     document.getElementById('sumNet').textContent = fmt(pabo - debo);
     document.getElementById('binCount').textContent = state.bin.length;
 
-    const list = state.khata.filter(k => {
-      const matchType = tf === 'all' || k.type === tf;
-      const matchQ = !q || (k.name||'').toLowerCase().includes(q) || (k.phone||'').includes(q);
-      return matchType && matchQ;
-    });
-
-    const box = document.getElementById('khataList');
-    if(!list.length){
-      box.innerHTML = '<div class="card" style="justify-content:center;color:#6b7280">কোনো খাতা নেই। "+ নতুন যোগ করুন" চাপুন।</div>';
-      return;
+    var rows = [];
+    for(i=0;i<state.khata.length;i++){
+      var item = state.khata[i];
+      var okType = (tf === 'all' || item.type === tf);
+      var okQ = (!q || String(item.name||'').toLowerCase().indexOf(q) > -1 || String(item.phone||'').indexOf(q) > -1);
+      if(okType && okQ){
+        rows.push(
+          '<div class="card">' +
+            '<div class="card-main" data-action="history" data-id="' + esc(item.id) + '">' +
+              '<div style="font-weight:700">' + esc(item.name) + ' <span class="badge ' + item.type + '">' + (item.type==='pabo'?'পাবো':'দেবো') + '</span></div>' +
+              '<div style="font-size:12px;color:#6b7280">' + esc(item.phone||'নম্বর নেই') + ' • হিস্ট্রি দেখুন</div>' +
+            '</div>' +
+            '<div style="text-align:right">' +
+              '<div style="font-weight:800;color:' + (item.type==='pabo'?'#15803d':'#b91c1c') + '">' + fmt(item.balance) + '</div>' +
+              '<button type="button" class="btn btn-sm btn-red" style="margin-top:6px" data-action="delKhata" data-id="' + esc(item.id) + '">ডিলিট</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
     }
-
-    box.innerHTML = list.map(k => `
-      <div class="card">
-        <div class="card-main" data-action="history" data-id="${esc(k.id)}">
-          <div style="font-weight:700">${esc(k.name)} <span class="badge ${k.type}">${k.type==='pabo'?'পাবো':'দেবো'}</span></div>
-          <div style="font-size:12px;color:#6b7280">${esc(k.phone||'নম্বর নেই')} • হিস্ট্রি দেখুন</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-weight:800;color:${k.type==='pabo'?'#15803d':'#b91c1c'}">${fmt(k.balance)}</div>
-          <button type="button" class="btn btn-sm btn-red" style="margin-top:6px" data-action="delKhata" data-id="${esc(k.id)}">ডিলিট</button>
-        </div>
-      </div>
-    `).join('');
+    document.getElementById('khataList').innerHTML = rows.length ? rows.join('') : '<div class="card" style="justify-content:center;color:#6b7280">কোনো খাতা নেই। "+ নতুন যোগ করুন" চাপুন।</div>';
   }
 
-  function closeModal(){
-    document.getElementById('modalBg').classList.remove('open');
-  }
+  function closeModal(){ document.getElementById('modalBg').classList.remove('open'); }
 
   function openModal(id){
     document.getElementById('modalTitle').textContent = TITLES[id] || 'অপশন';
-    const body = document.getElementById('modalBody');
+    var body = document.getElementById('modalBody');
+    var html = '';
 
     if(id === 'addKhata'){
-      body.innerHTML = `<form id="formKhata" style="display:grid;gap:10px">
-        <input id="kName" required placeholder="নাম">
-        <input id="kPhone" placeholder="মোবাইল নম্বর">
-        <select id="kType"><option value="pabo">বাকি পাবো</option><option value="debo">বাকি দেবো</option></select>
-        <input id="kAmt" type="number" min="0" value="0" placeholder="শুরুর টাকা">
-        <button type="submit" class="btn">সেভ করুন</button>
-      </form>`;
+      html = '<form id="formKhata" style="display:grid;gap:10px">' +
+        '<input id="kName" required placeholder="নাম">' +
+        '<input id="kPhone" placeholder="মোবাইল নম্বর">' +
+        '<select id="kType"><option value="pabo">বাকি পাবো</option><option value="debo">বাকি দেবো</option></select>' +
+        '<input id="kAmt" type="number" min="0" value="0" placeholder="শুরুর টাকা">' +
+        '<button type="submit" class="btn">সেভ করুন</button>' +
+      '</form>';
     } else if(id === 'bin'){
-      body.innerHTML = state.bin.length ? state.bin.map((b,i) => `
-        <div class="history-item">
-          <div>
-            <b>${b.kind==='khata'?esc(b.data.name):b.kind==='tx'?esc((b.khataName||'')+' লেনদেন'):esc(String(b.data||''))}</b>
-            <div style="font-size:11px;color:#6b7280">${esc(b.deletedAt)}</div>
-          </div>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="btn btn-sm" data-action="restoreBin" data-index="${i}">ফিরিয়ে আনুন</button>
-            <button type="button" class="btn btn-sm btn-red" data-action="permBin" data-index="${i}">স্থায়ী ডিলিট</button>
-          </div>
-        </div>
-      `).join('') : '<div style="color:#6b7280">রিসাইকেল বিন খালি</div>';
+      if(!state.bin.length) html = '<div style="color:#6b7280">রিসাইকেল বিন খালি</div>';
+      else {
+        for(var i=0;i<state.bin.length;i++){
+          var b = state.bin[i];
+          var label = b.kind==='khata' ? b.data.name : (b.kind==='tx' ? (b.khataName||'')+' লেনদেন' : String(b.data||''));
+          html += '<div class="history-item"><div><b>' + esc(label) + '</b><div style="font-size:11px;color:#6b7280">' + esc(b.deletedAt) + '</div></div>' +
+            '<div style="display:flex;gap:6px"><button type="button" class="btn btn-sm" data-action="restoreBin" data-index="' + i + '">ফিরিয়ে আনুন</button>' +
+            '<button type="button" class="btn btn-sm btn-red" data-action="permBin" data-index="' + i + '">স্থায়ী ডিলিট</button></div></div>';
+        }
+      }
     } else if(id === 'log'){
-      body.innerHTML = state.logs.length ? state.logs.map(l =>
-        `<div class="history-item"><div>${esc(l.text)}<div style="font-size:11px;color:#6b7280">${esc(l.time)}</div></div></div>`
-      ).join('') : '<div style="color:#6b7280">কোনো লগ নেই</div>';
+      if(!state.logs.length) html = '<div style="color:#6b7280">কোনো লগ নেই</div>';
+      else {
+        for(var j=0;j<state.logs.length;j++){
+          html += '<div class="history-item"><div>' + esc(state.logs[j].text) + '<div style="font-size:11px;color:#6b7280">' + esc(state.logs[j].time) + '</div></div></div>';
+        }
+      }
     } else if(id === 'cash'){
-      const notes = [1000,500,200,100,50,20,10,5,2,1];
-      body.innerHTML = notes.map(n =>
-        `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <b>৳ ${n}</b>
-          <input type="number" min="0" data-note="${n}" style="width:110px" placeholder="নোট সংখ্যা">
-        </div>`
-      ).join('') + `<div style="font-size:18px;font-weight:800;margin-top:10px">মোট: <span id="cashTotal">৳ ০</span></div>`;
+      var notes = [1000,500,200,100,50,20,10,5,2,1];
+      for(var n=0;n<notes.length;n++){
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>৳ ' + notes[n] + '</b><input type="number" min="0" data-note="' + notes[n] + '" style="width:110px" placeholder="নোট সংখ্যা"></div>';
+      }
+      html += '<div style="font-size:18px;font-weight:800;margin-top:10px">মোট: <span id="cashTotal">৳ ০</span></div>';
     } else if(id === 'bill'){
-      body.innerHTML = `<p>বিল পেমেন্ট বর্তমানে <b>${state.billLocked?'লক':'আনলক'}</b> আছে।</p>
-        <button type="button" class="btn" data-action="toggleBill">${state.billLocked?'আনলক করুন':'লক করুন'}</button>`;
+      html = '<p>বিল পেমেন্ট বর্তমানে <b>' + (state.billLocked?'লক':'আনলক') + '</b> আছে।</p><button type="button" class="btn" data-action="toggleBill">' + (state.billLocked?'আনলক করুন':'লক করুন') + '</button>';
     } else if(id === 'backup'){
-      const json = JSON.stringify(state);
-      body.innerHTML = `<textarea id="backupBox" rows="6" readonly>${esc(json)}</textarea>
-        <button type="button" class="btn" style="margin-top:8px" data-action="copyBackup">ব্যাকআপ কপি করুন</button>
-        <textarea id="restoreBox" rows="3" style="margin-top:10px" placeholder="ব্যাকআপ JSON এখানে পেস্ট করুন..."></textarea>
-        <button type="button" class="btn btn-gray" style="margin-top:8px" data-action="restoreBackup">ব্যাকআপ রিস্টোর করুন</button>`;
+      html = '<textarea id="backupBox" rows="6" readonly>' + esc(JSON.stringify(state)) + '</textarea>' +
+        '<button type="button" class="btn" style="margin-top:8px" data-action="copyBackup">ব্যাকআপ কপি করুন</button>' +
+        '<textarea id="restoreBox" rows="3" style="margin-top:10px" placeholder="ব্যাকআপ JSON পেস্ট করুন..."></textarea>' +
+        '<button type="button" class="btn btn-gray" style="margin-top:8px" data-action="restoreBackup">ব্যাকআপ রিস্টোর করুন</button>';
     } else if(id === 'group'){
-      const debtors = state.khata.filter(k=>k.type==='pabo'&&Number(k.balance||0)>0);
-      body.innerHTML = debtors.length ? debtors.map(k =>
-        `<div class="history-item"><span>${esc(k.name)} — <b>${fmt(k.balance)}</b></span><a class="btn btn-sm" href="tel:${esc(k.phone||'')}">কল</a></div>`
-      ).join('') : '<div style="color:#6b7280">তাগাদা দেওয়ার মতো কেউ নেই</div>';
+      var has = false;
+      for(var g=0;g<state.khata.length;g++){
+        if(state.khata[g].type==='pabo' && Number(state.khata[g].balance||0)>0){
+          has = true;
+          html += '<div class="history-item"><span>' + esc(state.khata[g].name) + ' — <b>' + fmt(state.khata[g].balance) + '</b></span><a class="btn btn-sm" href="tel:' + esc(state.khata[g].phone||'') + '">কল</a></div>';
+        }
+      }
+      if(!has) html = '<div style="color:#6b7280">তাগাদা দেওয়ার মতো কেউ নেই</div>';
     } else {
-      const list = state[id] || [];
-      body.innerHTML = `<form id="formSimple" data-bucket="${esc(id)}" style="display:grid;gap:8px;margin-bottom:12px">
-        <input id="sText" required placeholder="নতুন এন্ট্রি লিখুন...">
-        <button type="submit" class="btn">যোগ করুন</button>
-      </form>` + (list.length ? list.map((item,idx) =>
-        `<div class="history-item"><span>${esc(item)}</span><button type="button" class="btn btn-sm btn-red" data-action="delSimple" data-bucket="${esc(id)}" data-index="${idx}">ডিলিট</button></div>`
-      ).join('') : '<div style="color:#6b7280">কোনো এন্ট্রি নেই</div>');
+      var list = state[id] || [];
+      html = '<form id="formSimple" data-bucket="' + esc(id) + '" style="display:grid;gap:8px;margin-bottom:12px"><input id="sText" required placeholder="নতুন এন্ট্রি লিখুন..."><button type="submit" class="btn">যোগ করুন</button></form>';
+      if(!list.length) html += '<div style="color:#6b7280">কোনো এন্ট্রি নেই</div>';
+      else {
+        for(var m=0;m<list.length;m++){
+          html += '<div class="history-item"><span>' + esc(list[m]) + '</span><button type="button" class="btn btn-sm btn-red" data-action="delSimple" data-bucket="' + esc(id) + '" data-index="' + m + '">ডিলিট</button></div>';
+        }
+      }
     }
+
+    body.innerHTML = html;
     document.getElementById('modalBg').classList.add('open');
   }
 
-  function openKhataHistory(id){
-    const k = state.khata.find(x => x.id === id);
+  function openHistory(id){
+    var k = null, i;
+    for(i=0;i<state.khata.length;i++){ if(state.khata[i].id === id){ k = state.khata[i]; break; } }
     if(!k) return;
-    document.getElementById('modalTitle').textContent = `${k.name} — হিস্ট্রি`;
-    document.getElementById('modalBody').innerHTML = `
-      <div style="margin-bottom:10px">বর্তমান হিসাব: <b>${fmt(k.balance)}</b> (${k.type==='pabo'?'পাবো':'দেবো'})</div>
-      <form id="formTx" data-khata="${esc(k.id)}" style="display:grid;gap:8px;margin-bottom:14px">
-        <select id="txKind">
-          <option value="add">বাকি/হিসাব যোগ (+)</option>
-          <option value="pay">পরিশোধ/কমান (-)</option>
-        </select>
-        <input id="txAmt" type="number" min="1" required placeholder="টাকার পরিমাণ">
-        <input id="txNote" placeholder="বিবরণ (যেমন: চাল, চিনি, নগদ)">
-        <button type="submit" class="btn">লেনদেন সেভ করুন</button>
-      </form>
-      <div>
-        ${(k.history||[]).map(h => `
-          <div class="history-item">
-            <div>
-              <b>${h.kind==='add'?'+':'-'} ${fmt(h.amount)}</b> — ${esc(h.note||'লেনদেন')}
-  
+    k.history = k.history || [];
+    var rows = '';
+    for(i=0;i<k.history.length;i++){
+      var h = k.history[i];
+      rows += '<div class="history-item"><div><b>' + (h.kind==='add'?'+':'-') + ' ' + fmt(h.amount) + '</b> — ' + esc(h.note||'লেনদেন') + '<div style="font-size:11px;color:#6b7280">' + esc(h.time) + '</div></div>' +
+        '<button type="button" class="btn btn-sm btn-red" data-action="delTx" data-khata="' + esc(k.id) + '" data-tx="' + esc(h.id) + '">মুছুন</button></div>';
+    }
+    document.getElementById('modalTitle').textContent = k.name + ' — হিস্ট্রি';
+    document.getEleme
