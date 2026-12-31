@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087b70">
+<title>দোকানি অ্যাপ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#17212a;font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:#087b70;color:white;padding:24px 20px;border-radius:0 0 25px 25px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{background:white;color:#087b70;border-radius:15px;padding:15px;font-size:27px;font-weight:bold}
+.brand h2{margin:0;font-size:24px}
+.brand p{margin:5px 0}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:24px}
+.summary div{background:#ffffff30;border-radius:16px;text-align:center;padding:15px 3px}
+.summary strong{display:block;margin-top:8px;font-size:18px}
+main{padding:18px 15px 100px;max-width:850px;margin:auto}
+.recycle-banner{background:#e1edff;padding:17px;border-radius:18px;display:flex;gap:15px;align-items:center;margin-bottom:20px}
+.recycle-banner button{background:#2464df;color:white;border:0;border-radius:12px;padding:15px;font-size:24px}
+.grid{background:white;border-radius:22px;padding:20px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:23px 5px;margin-bottom:25px}
+.tile{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;color:#17212a;padding:3px}
+.circle{height:62px;width:62px;border-radius:50%;display:grid;place-items:center;font-size:27px}
+.c1{background:#ffe5e6;color:#b42335}.c2{background:#fff4c9;color:#a75c13}
+.c3{background:#ddf9e9;color:#168052}.c4{background:#fce3ed;color:#b51c52}
+.c5{background:#dff4ff;color:#0878a8}.c6{background:#f0eaff;color:#7148bd}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 0}
+h3{font-size:18px}
+.primary{background:#087b70;color:white;border:0;padding:12px 16px;border-radius:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5dcda;border-radius:12px;margin:6px 0 13px;background:white}
+textarea{min-height:85px}
+.searchrow{display:grid;grid-template-columns:1fr 115px;gap:8px}
+.panel,.account{background:white;padding:17px;border-radius:17px;margin:12px 0}
+.account{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.account small{color:#777}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.actions button,.secondary{background:#e7f3f0;color:#087b70;border:0;padding:8px;border-radius:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;padding:12px 4px;z-index:5}
+.bottom button{border:0;background:none;color:#087b70;font-weight:bold;padding:12px}
+.bottom .new{background:#087b70;color:white;border-radius:30px;padding:17px 23px}
+.hidden{display:none!important}
+.back{display:inline-flex;align-items:center;gap:8px;background:#e5f3f0;color:#087b70;border:0;padding:11px 15px;border-radius:12px;margin:0 0 16px;font-weight:700;font-size:16px;min-height:44px}.page-top{position:sticky;top:0;z-index:4;background:#f3f6f5;padding:4px 0 8px}.avatar{width:58px;height:58px;min-width:58px;border-radius:50%;background:#fff;color:#087b70;display:grid;place-items:center;font-size:25px;font-weight:bold;overflow:hidden;border:2px solid #ffffffaa}.avatar img{width:100%;height:100%;object-fit:cover}.settings-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;background:#e7f3f0;border:3px solid #087b70;display:block;margin:8px auto 16px}.settings-actions{display:flex;gap:10px;flex-wrap:wrap}.settings-actions button{flex:1;min-width:120px}
+.itemline{padding:13px 0;border-bottom:1px solid #eee}
+.empty{text-align:center;color:#888;padding:30px 10px}
+.modal-bg{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:15px}
+.modal{background:white;border-radius:20px;padding:20px;width:100%;max-width:480px;max-height:85vh;overflow:auto}
+.close{float:right;border:0;background:#eee;border-radius:8px;padding:8px}
+.modal h3{margin-top:10px}
+@media(max-width:370px){.circle{width:53px;height:53px}.tile{font-size:12px}}
+
+.auth-screen{position:fixed;inset:0;z-index:100;background:#f3f6f5;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.auth-card{background:#fff;width:100%;max-width:460px;border-radius:22px;padding:22px;box-shadow:0 12px 35px #0001}
+.auth-card h2{color:#087b70;margin:0 0 8px}.auth-card p{color:#667;margin:0 0 18px}.auth-card label{font-weight:bold;font-size:14px}
+.auth-card .primary{width:100%;padding:14px;margin-top:8px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.auth-tabs button{border:1px solid #cbd8d5;border-radius:10px;background:#f4f8f7;padding:12px;color:#087b70;font-weight:bold}
+.auth-tabs button.active{background:#087b70;color:white}.auth-msg{margin-top:12px!important;color:#b42335!important;min-height:20px}
+.sync-status{font-size:12px;color:#e7fffa;margin-top:4px}
+</style>
+</head>
+<body>
+
+<div id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <div style="font-size:38px;text-align:center">🏪</div>
+  <h2 style="text-align:center">দোকানি অ্যাপ</h2>
+  <p style="text-align:center">আপনার ব্যবসার হিসাব নিরাপদে অনলাইনে রাখুন</p>
+  <div class="auth-tabs">
+   <button type="button" id="loginTab" class="active" data-auth-tab="login">লগইন</button>
+   <button type="button" id="registerTab" data-auth-tab="register">নতুন রেজিস্ট্রেশন</button>
+  </div>
+  <form id="loginForm">
+   <label>মোবাইল নম্বর</label><input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+   <label>৪ সংখ্যার পাসওয়ার্ড</label><input id="loginPassword" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="৪ সংখ্যার পাসওয়ার্ড" required>
+   <button class="primary" type="submit">লগইন করুন</button>
+  </form>
+  <form id="registerForm" class="hidden">
+   <label>প্রতিষ্ঠান / দোকানের নাম</label><input id="regShop" required placeholder="দোকানের নাম">
+   <label>মালিকের নাম</label><input id="regOwner" required placeholder="আপনার নাম">
+   <label>মোবাইল নম্বর</label><input id="regPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01XXXXXXXXX">
+   <label>৪ সংখ্যার পাসওয়ার্ড</label><input id="regPassword" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" pattern="[0-9]{4}" required placeholder="যেমন ১২৩৪">
+   <button class="primary" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+  </form>
+  <p id="authMsg" class="auth-msg" role="status"></p>
+ </div>
+</div>
+
+<header>
+<div class="brand" style="justify-content:space-between">
+<div style="display:flex;align-items:center;gap:14px"><div class="avatar" id="headerAvatar">দ</div>
+<div><h2 id="shopTitle">দোকানি অ্যাপ</h2><p id="ownerTitle">স্মার্ট ডিজিটাল খাতা ও হিসাব</p><div id="syncStatus" class="sync-status">ক্লাউড সংযোগের অপেক্ষায়</div></div></div>
+<button id="logoutBtn" type="button" style="border:0;border-radius:10px;padding:9px;background:#ffffff25;color:white">লগআউট</button>
+</div>
+<div class="summary">
+<div>মোট পাবে<strong id="receiveTotal">৳ ০</strong></div>
+<div>মোট দেবে<strong id="payTotal">৳ ০</strong></div>
+<div>ব্যালেন্স<strong id="balance">৳ ০</strong></div>
+</div>
+</header>
+
+<main>
+<section id="home">
+<div class="recycle-banner">
+<button data-page="recycle">▤</button>
+<div><b>রিসাইকেল বিন</b><br>ভুল হলে চিন্তা নেই<br><small>ডিলিট করা হিসাব ফিরিয়ে আনুন।</small></div>
+</div>
+
+<div class="grid">
+<button class="tile" data-page="stock"><span class="circle c1">◇</span>স্টক হিসাব</button>
+<button class="tile" data-page="notes"><span class="circle c2">▤</span>ব্যবসার নোট</button>
+<button class="tile" data-page="recharge"><span class="circle c3">▯</span>রিচার্জ</button>
+<button class="tile" data-page="bills"><span class="circle c4">▤</span>বিল পেমেন্ট</button>
+<button class="tile" data-page="calculator"><span class="circle c3">▦</span>টাকা গণনা</button>
+<button class="tile" data-page="group"><span class="circle c2">◖</span>গ্রুপ তাগাদা</button>
+<button class="tile" data-page="backup"><span class="circle c5">☁</span>ব্যাকআপ</button>
+<button class="tile" data-page="messages"><span class="circle c4">▱</span>মেসেজ</button>
+<button class="tile" data-page="calls"><span class="circle c2">☎</span>ভয়েস কল</button>
+<button class="tile" data-page="reminders"><span class="circle c1">♧</span>রিমাইন্ডার</button>
+<button class="tile" data-page="cards"><span class="circle c2">▱</span>বাকির কার্ড</button>
+<button class="tile" data-page="activity"><span class="circle c3">◷</span>এক্টিভিটি লগ</button>
+<button class="tile" data-page="recycle"><span class="circle c6">▢</span>রিসাইকেল বিন</button>
+<button class="tile" data-page="settings"><span class="circle c5">⚙</span>সেটিংস</button>
+</div>
+
+<div class="section-head">
+<h3>বাকি পাবে ও দেবে তালিকা</h3>
+<button class="primary" data-action="newAccount">+ নতুন যোগ করুন</button>
+</div>
+<div class="searchrow">
+<input id="search" placeholder="নাম বা মোবাইল নম্বর খুঁজুন...">
+<select id="filter">
+<option value="all">সবাই</option>
+<option value="receive">পাবে</option>
+<option value="pay">দেবে</option>
+</select>
+</div>
+<div id="accounts"></div>
+</section>
+
+<section id="sub" class="hidden">
+<div class="page-top"><button class="back" data-action="home" aria-label="আগের পৃষ্ঠায় ফিরে যান">❮ <span>ফিরে যান</span></button></div>
+<h2 id="pageTitle"></h2>
+<div id="pageContent"></div>
+</section>
+</main>
+
+<nav class="bottom">
+<button data-action="home">হোম</button>
+<button class="new" data-action="newAccount">নতুন খাতা</button>
+<button data-page="recycle">বিন (<span id="binCount">0</span>)</button>
+<button data-page="settings">সেটিংস</button>
+</nav>
+
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="dokani_v5_data";
+const emptyData={
+ accounts:[],stock:[],notes:[],transactions:[],
+ trash:[],activity:[],reminders:[]
+};
+
+let data;
+try{
+ data=JSON.parse(localStorage.getItem(KEY))||emptyData;
+}catch(e){data=emptyData}
+
+Object.keys(emptyData).forEach(k=>{
+ if(!Array.isArray(data[k]))data[k]=[];
+});
+if(typeof data.profile_photo!=="string")data.profile_photo="";
+
+const $=id=>document.getElementById(id);
+const money=n=>"৳ "+Number(n||0).toLocaleString("en-BD");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+ }catch(e){
+  alert("তথ্য সংরক্ষণ করা যায়নি। ফোনের স্টোরেজ পরীক্ষা করুন।");
+ }
+ update();
+ queueCloudSave();
+}
+
+function log(t){
+ data.activity.unshift({
+  text:t,date:new Date().toLocaleString("bn-BD")
+ });
+ data.activity=data.activity.slice(0,300);
+}
+
+function update(){
+ updateProfileAvatar();
+ let receive=0,pay=0;
+ data.accounts.forEach(a=>{
+  if(a.type==="receive")receive+=Number(a.amount);
+  else pay+=Number(a.amount);
+ });
+ $("receiveTotal").textContent=money(receive);
+ $("payTotal").textContent=money(pay);
+ $("balance").textContent=money(receive-pay);
+ $("binCount").textContent=data.trash.length;
+ renderAccounts();
+}
+
+function renderAccounts(){
+ const q=$("search").value.toLowerCase();
+ const f=$("filter").value;
+ const list=data.accounts.filter(a=>
+  (a.name+" "+a.phone).toLowerCase().includes(q)&&
+  (f==="all"||a.type===f)
+ );
+ $("accounts").innerHTML="";
+ if(!list.length){
+  $("accounts").innerHTML='<div class="empty">কোনো হিসাব নেই। নতুন খাতা খুলুন।</div>';
+  return;
+ }
+ list.forEach(a=>{
+  $("accounts").insertAdjacentHTML("beforeend",`
+  <div class="account">
+  <div>
+  <b>${esc(a.name)}</b><br>
+  <small>${esc(a.phone)} · ${a.type==="receive"?"পাবে":"দেবে"}</small><br>
+  <b>${money(a.amount)}</b>
+  <div class="actions">
+  <button data-action="payment" data-id="${a.id}">জমা/পরিশোধ</button>
+  <button data-action="edit" data-id="${a.id}">সম্পাদনা</button>
+  <button data-action="delete" data-id="${a.id}">ডিলিট</button>
+  </div>
+  </div></div>`);
+ });
+}
+
+function showHome(){
+ $("home").classList.remove("hidden");
+ $("sub").classList.add("hidden");
+}
+
+function modal(html){
+ $("modalRoot").innerHTML=`
+ <div class="modal-bg" data-action="outside">
+ <div class="modal">
+ <button class="close" data-action="close">বন্ধ ✕</button>
+ ${html}
+ </div></div>`;
+}
+
+function close(){ $("modalRoot").innerHTML=""; }
+
+function newAccount(){
+ modal(`
+ <h3>নতুন খাতা তৈরি করুন</h3>
+ <form id="accountForm">
+ <label>নাম</label>
+ <input name="name" required placeholder="ক্রেতা বা বিক্রেতার নাম">
+ <label>মোবাইল নম্বর</label>
+ <input name="phone" type="tel" placeholder="01XXXXXXXXX">
+ <label>হিসাবের ধরন</label>
+ <select name="type">
+ <option value="receive">আমি টাকা পাব</option>
+ <option value="pay">আমি টাকা দেব</option>
+ </select>
+ <label>টাকার পরিমাণ</label>
+ <input name="amount" type="number" min="0" required placeholder="টাকার পরিমাণ">
+ <label>বিবরণ</label>
+ <textarea name="desc" placeholder="বিস্তারিত"></textarea>
+ <button class="primary">সংরক্ষণ করুন</button>
+ </form>`);
+}
+
+function editAccount(a){
+ modal(`
+ <h3>খাতা সম্পাদনা</h3>
+ <form id="editForm" data-id="${a.id}">
+ <label>নাম</label>
+ <input name="name" required value="${esc(a.name)}">
+ <label>মোবাইল</label>
+ <input name="phone" value="${esc(a.phone)}">
+ <label>ধরন</label>
+ <select name="type">
+ <option value="receive">পাবে</option>
+ <option value="pay">দেবে</option>
+ </select>
+ <label>টাকা</label>
+ <input name="amount" type="number" min="0" value="${a.amount}">
+ <label>বিবরণ</label>
+ <textarea name="desc">${esc(a.desc)}</textarea>
+ <button class="primary">আপডেট করুন</button>
+ </form>`);
+ $("editForm").elements.type.value=a.type;
+}
+
+function payment(a){
+ modal(`
+ <h3>জমা / পরিশোধ</h3>
+ <p>${esc(a.name)} · বর্তমান ${money(a.amount)}</p>
+ <form id="paymentForm" data-id="${a.id}">
+ <label>টাকার পরিমাণ</label>
+ <input name="amount" type="number" min="1" required>
+ <label>বিবরণ</label>
+ <input name="desc" placeholder="জমা বা পরিশোধ">
+ <button class="primary">সংরক্ষণ করুন</button>
+ </form>`);
+}
+
+const titles={
+ stock:"স্টক হিসাব",notes:"ব্যবসার নোট",recharge:"রিচার্জ",
+ bills:"বিল পেমেন্ট",calculator:"টাকা গণনা",group:"গ্রুপ তাগাদা",
+ backup:"ব্যাকআপ",messages:"মেসেজ",calls:"ভয়েস কল",
+ reminders:"রিমাইন্ডার",cards:"বাকির কার্ড",settings:"সেটিংস",
+ activity:"এক্টিভিটি লগ",recycle:"রিসাইকেল বিন"
+};
+
+function openPage(page){
+ history.pushState({dokaniPage:page},"", "#"+page);
+ $("home").classList.add("hidden");
+ $("sub").classList.remove("hidden");
+ $("pageTitle").textContent=titles[page]||page;
+ const c=$("pageContent");
+ c.innerHTML="";
+ window.scrollTo(0,0);
+
+ if(page==="stock")stockPage();
+ else if(page==="notes")notesPage();
+ else if(page==="recharge"||page==="bills")transactionPage(page);
+ else if(page==="calculator")calculatorPage();
+ else if(page==="group")groupPage();
+ else if(page==="backup")backupPage();
+ else if(page==="messages")messagesPage();
+ else if(page==="calls")callsPage();
+ else if(page==="reminders")remindersPage();
+ else if(page==="cards")cardsPage();
+ else if(page==="activity")activityPage();
+ else if(page==="recycle")recyclePage();
+ else if(page==="settings")settingsPage();
+}
+
+function settingsPage(){
+ const photo=data.profile_photo||"";
+ const shop=profile?.shop_name||"দোকানি অ্যাপ";
+ const owner=profile?.owner_name||"";
+ $("pageContent").innerHTML=`
+ <div class="panel">
+  <h3>প্রোফাইল ছবি</h3>
+  <img id="settingsPhoto" class="settings-photo" alt="প্রোফাইল ছবি" src="${photo}">
+  <div class="settings-actions">
+   <button class="primary" type="button" data-action="chooseProfilePhoto">ছবি যোগ / পরিবর্তন</button>
+   <button class="secondary" type="button" data-action="removeProfilePhoto">ছবি সরান</button>
+  </div>
+  <input id="profilePhotoInput" type="file" accept="image/*" class="hidden">
+  <p style="color:#667;font-size:13px;text-align:center">ছবিটি ছোট করে অনলাইনে হিসাবের সঙ্গে সংরক্ষণ করা হবে।</p>
+ </div>
+ <div class="panel">
+  <h3>অ্যাকাউন্টের তথ্য</h3>
+  <p><b>দোকানের নাম:</b> ${esc(shop)}</p>
+  <p><b>মালিকের নাম:</b> ${esc(owner||"—")}</p>
+  <p><b>মোবাইল:</b> ${esc(profile?.phone||"—")}</p>
+ </div>
+ <div class="panel"><h3>অ্যাপ সেটিংস</h3><p>আপনার হিসাব ক্লাউডে সংরক্ষণ হলে একই অ্যাকাউন্ট দিয়ে অন্য ফোনেও পাওয়া যাবে।</p><button class="secondary" data-action="home">হোমে ফিরে যান</button></div>`;
+ const input=$("profilePhotoInput");
+ input.addEventListener("change",async()=>{
+  const file=input.files?.[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("শুধু ছবি নির্বাচন করুন।");return;}
+  try{
+   const image=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=URL.createObjectURL(file);});
+   const canvas=document.createElement("canvas");const scale=Math.min(1,512/Math.max(image.width,image.height));
+   canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+   canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+   data.profile_photo=canvas.toDataURL("image/jpeg",0.78);
+   save();updateProfileAvatar();settingsPage();setCloudStatus("☁ ছবি ক্লাউডে সংরক্ষণ হচ্ছে…");
+  }catch(err){alert("ছবিটি যোগ করা যায়নি। অন্য ছবি দিয়ে চেষ্টা করুন।");}
+ });
+}
+function updateProfileAvatar(){
+ const src=data?.profile_photo||"";
+ const el=$("headerAvatar");if(!el)return;
+ el.innerHTML=src?`<img src="${src}" alt="প্রোফাইল">`:"দ";
+}
+
+function stockPage(){
+ $("pageContent").innerHTML=`
+ <div class="panel">
+ <h3>নতুন পণ্য যোগ করুন</h3>
+ <form id="stockForm">
+ <input name="name" required placeholder="পণ্যের নাম">
+ <input name="qty" type="number" min="1" required placeholder="পরিমাণ">
+ <input name="price" type="number" min="0" placeholder="একক মূল্য">
+ <button class="primary">পণ্য সংরক্ষণ</button>
+ </form></div>
+ <div class="panel"><h3>পণ্যের তালিকা</h3><div id="stockList"></div></div>`;
+ $("stockList").innerHTML=data.stock.length?"":'<div class="empty">কোনো পণ্য নেই</div>';
+ data.stock.forEach(x=>{
+  $("stockList").insertAdjacentHTML("beforeend",`
+  <div class="itemline">${esc(x.name)} · ${x.qty} টি · ${money(x.price)}
+  <button class="secondary" data-action="removeStock" data-id="${x.id}">ডিলিট</button></div>`);
+ });
+}
+
+function notesPage(){
+ $("pageContent").innerHTML=`
+ <div class="panel"><h3>নতুন ব্যবসার নোট</h3>
+ <form id="noteForm">
+ <input name="title" required placeholder="শিরোনাম">
+ <textarea name="text" placeholder="নোট লিখুন"></textarea>
+ <button class="primary">নোট সংরক্ষণ</button>
+ </form></div>
+ <div class="panel" id="noteList"></div>`;
+ $("noteList").innerHTML=data.notes.length?"":'<div class="empty">কোনো নোট নেই</div>';
+ data.notes.forEach(x=>{
+  $("noteList").insertAdjacentHTML("beforeend",`
+  <div class="itemline"><b>${esc(x.title)}</b><p>${esc(x.text)}</p>
+  <button class="secondary" data-action="removeNote" data-id="${x.id}">ডিলিট</button></div>`);
+ });
+}
+
+function transactionPage(page){
+ const title=page==="recharge"?"রিচার্জ":"বিল পেমেন্ট";
+ const arr=data.transactions.filter(x=>x.type===title);
+ $("pageContent").innerHTML=`
+ <div class="panel"><h3>${title} এর হিসাব</h3>
+ <form id="transForm" data-type="${title}">
+ <input name="name" required placeholder="নাম / নম্বর / প্রতিষ্ঠান">
+ <input name="amount" type="number" min="1" required placeholder="টাকার পরিমাণ">
+ <input name="desc" placeholder="বিবরণ">
+ <button class="primary">হিসাব সংরক্ষণ</button>
+ </form></div>
+ <div class="panel"><h3>তালিকা</h3><div id="transList"></div></div>`;
+ $("transList").innerHTML=arr.length?"":'<div class="empty">কোনো হিসাব নেই</div>';
+ arr.forEach(x=>{
+  $("transList").insertAdjacentHTML("beforeend",`
+  <div class="itemline">${esc(x.name)} · ${money(x.amount)}<br><small>${esc(x.date)}</small></div>`);
+ });
+}
+
+function calculatorPage(){
+ $("pageContent").innerHTML=`
+ <div class="panel"><h3>টাকা গণনা</h3>
+ <input id="numA" type="number" placeholder="প্রথম সংখ্যা">
+ <select id="operator">
+ <option value="+">যোগ (+)</option>
+ <option value="-">বিয়োগ (-)</option>
+ <option value="*">গুণ (×)</option>
+ <option value="/">ভাগ (÷)</option>
+ </select>
+ <input id="numB" type="number" placeholder="দ্বিতীয় সংখ্যা">
+ <button class="primary" data-action="calculate">হিসাব করুন</button>
+ <h3 id="result">ফলাফল: ০</h3></div>`;
+}
+
+function groupPage(){
+ const list=data.accounts.filter(a=>a.type==="receive");
+ $("pageContent").innerHTML=`
+ <div class="panel"><h3>গ্রুপ তাগাদা</h3>
+ <p>যাদের টাকা পাওনা, তাদের নির্বাচন করুন।</p>
+ <div id="groupList"></div>
+ <button class="primary" data-action="groupMessage">মেসেজ তৈরি করুন</button>
+ </div>`;
+ $("groupList").innerHTML=list.length?"":'<div class="empty">কোনো পাওনা খাতা নেই</div>';
+ list.forEach(a=>{
+  $("groupList").insertAdjacentHTML("beforeend",`
+  <label class="itemline">
+  <input type="checkbox" class="groupCheck" value="${a.id}" style="width:20px">
+  ${esc(a.name)} · ${money(a.amount)}
+  </label>`);
+ });
+}
+
+function backupPage(){
+ $("pageContent").innerHTML=`
+ <div class="panel">
+ <h3>ব্যাকআপ ডাউনলোড</h3>
+ <p>আপনার হিসাব একটি ফাইলে সংরক্ষণ করুন।</p>
+ <button class="primary" data-action="backup">ব্যাকআপ ডাউনলোড</button>
+ <hr>
+ <h3>ব্যাকআপ ফিরিয়ে আনুন</h3>
+ <input id="backupFile" type="file" accept=".json">
+ <button class="primary" data-action="importBackup">ফাইল ফিরিয়ে আনুন</button>
+ </div>`;
+}
+
+function messagesPage(){
+ $("pageContent").innerHTML=`
+ <div class="panel"><h3>WhatsApp মেসেজ</h3>
+ <input id="msgPhone" type="tel" placeholder="মোবাইল নম্বর">
+ <textarea id="msgText" placeholder="মেসেজ লিখুন"></textarea>
+ <button class="primary" data-action="sendMessage">WhatsApp-এ পাঠান</button>
+ </div>`;
+}
+
+function callsPage(){
+ $("pageContent").innerHTML=`
+ <div class="panel"><h3>ভয়েস কল</h3>
+ <input id="callPhone" type="tel" placeholder="মোবাইল নম্বর">
+ <button class="primary" data-action="call">কল করুন ☎</button>
+ <hr><div id="callList"></div></div>`;
+ data.accounts.filter(a=>a.phone).forEach(a=>{
+  $("callList").insertAdjacentHTML("beforeend",`
+  <div class="itemline">${esc(a.name)} · ${esc(a.phone)}
+  <a href="tel:${encodeURIComponent(a.phone)}">কল করুন</a></div>`);
+ });
+}
+
+function remindersPage(){
+ $("pageContent").innerHTML=`
+ <div class="panel"><h3>নতুন রিমাইন্ডার</h3>
+ <form id="reminderForm">
+ <input name="title" required placeholder="কী মনে রাখতে চান?">
+ <input name="time" type="datetime-local" required>
+ <button class="primary">সংরক্ষণ করুন</button>
+ </form></div>
+ <div class="panel"><h3>রিমাইন্ডার তালিকা</h3><div id="reminderList"></div></div>`;
+ $("reminderList").innerHTML=data.reminders.length?"":'<div class="empty">কোনো রিমাইন্ডার নেই</div>';
+ data.reminders.forEach(x=>{
+  $("reminderList").insertAdjacentHTML("beforeend",`
+  <div class="itemline">${esc(x.title)}<br>${esc(x.time)}
+  <button class="secondary" data-action="removeReminder" data-id="${x.id}">ডিলিট</button></div>`);
+ });
+}
+
+function cardsPage(){
+ $("pageContent").innerHTML='<div class="panel"><h3>বাকির কার্ড</h3><div id="cardList"></div></div>';
+ $("cardList").innerHTML=data.accounts.length?"":'<div class="empty">কোনো খাতা নেই</div>';
+ data.accounts.forEach(a=>{
+  $("cardList").insertAdjacentHTML("beforeend",`
+  <div class="itemline"><b>${esc(a.name)}</b><br>${esc(a.phone)}<br>${money(a.amount)}
+  <button class="secondary" data-action="printCard" data-id="${a.id}">প্রিন্ট</button></div>`);
+ });
+}
+
+function activityPage(){
+ $("pageContent").innerHTML='<div class="panel"><h3>কাজের ইতিহাস</h3><div id="activityList"></div></div>';
+ $("activityList").innerHTML=data.activity.length?"":'<div class="empty">কোনো ইতিহাস নেই</div>';
+ data.activity.forEach(x=>{
+  $("activityList").insertAdjacentHTML("beforeend",`
+  <div class="itemline">${esc(x.text)}<br><small>${esc(x.date)}</small></div>`);
+ });
+}
+
+function recyclePage(){
+ $("pageContent").innerHTML='<div class="panel"><h3>রিসাইকেল বিন</h3><div id="trashList"></div></div>';
+ $("trashList").innerHTML=data.trash.length?"":'<div class="empty">রিসাইকেল বিন খালি</div>';
+ data.trash.forEach(x=>{
+  $("trashList").insertAdjacentHTML("beforeend",`
+  <div class="itemline">
+  ${esc(x.item.name||x.item.title||"তথ্য")}
+  <br><small>${esc(x.kind)}</small>
+  <button class="secondary" data-action="restoreItem" data-id="${x.id}">ফিরিয়ে আনুন</button>
+  <button class="secondary" data-action="permanent" data-id="${x.id}">স্থায়ী ডিলিট</button>
+  </div>`);
+ });
+}
+
+function sendWhatsApp(phone,message){
+ const p=String(phone||"").replace(/\D/g,"");
+ if(!p)return alert("সঠিক মোবাইল নম্বর লিখুন");
+ window.open("https://wa.me/"+p+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function removeAccount(a){
+ if(!confirm("এই খাতা রিসাইকেল বিনে পাঠাবেন?"))return;
+ data.accounts=data.accounts.filter(x=>x.id!==a.id);
+ data.trash.push({id:uid(),kind:"account",item:a});
+ log("খাতা ডিলিট: "+a.name);
+ save();
+}
+
+/* বাটনের কাজ */
+document.addEventListener("click",function(e){
+ const page=e.target.closest("[data-page]");
+ if(page){openPage(page.dataset.page);return;}
+
+ const b=e.target.closest("[data-action]");
+ if(!b)return;
+
+ const act=b.dataset.action;
+ const ident=b.dataset.id;
+ const a=data.accounts.find(x=>x.id===ident);
+
+ if(act==="outside"&&e.target===b){close();return;}
+ if(act==="close"){close();return;}
+ if(act==="home"){showHome();return;}
+ if(act==="chooseProfilePhoto"){$("profilePhotoInput")?.click();return;}
+ if(act==="removeProfilePhoto"){if(confirm("প্রোফাইল ছবি সরাবেন?")){data.profile_photo="";save();settingsPage();}return;}
+ if(act==="newAccount"){newAccount();return;}
+ if(act==="edit"&&a){editAccount(a);return;}
+ if(act==="payment"&&a){payment(a);return;}
+ if(act==="delete"&&a){removeAccount(a);return;}
+
+ if(act==="removeStock"){
+  const x=data.stock.find(x=>x.id===ident);
+  if(x){
+   data.trash.push({id:uid(),kind:"stock",item:x});
+   data.stock=data.stock.filter(y=>y.id!==ident);
+   log("স্টক ডিলিট");
+   save();openPage("stock");
+  }
+  return;
+ }
+
+ if(act==="removeNote"){
+  const x=data.notes.find(x=>x.id===ident);
+  if(x)data.trash.push({id:uid(),kind:"note",item:x});
+  data.notes=data.notes.filter(x=>x.id!==ident);
+  save();openPage("notes");return;
+ }
+
+ if(act==="removeReminder"){
+  data.reminders=data.reminders.filter(x=>x.id!==ident);
+  save();openPage("reminders");return;
+ }
+
+ if(act==="calculate"){
+  const a=Number($("numA").value);
+  const v=Number($("numB").value);
+  const op=$("operator").value;
+  let result=0;
+  if(op==="+")result=a+v;
+  if(op==="-")result=a-v;
+  if(op==="*")result=a*v;
+  if(op==="/"){
+   if(v===0){$("result").textContent="শূন্য দিয়ে ভাগ করা যাবে না";return;}
+   result=a/v;
+  }
+  $("result").textContent="ফলাফল: "+result;
+  return;
+ }
+
+ if(act==="sendMessage"){
+  sendWhatsApp($("msgPhone").value,$("msgText").value);return;
+ }
+
+ if(act==="call"){
+  const p=$("callPhone").value;
+  if(!p)return alert("মোবাইল নম্বর লিখুন");
+  location.href="tel:"+encodeURIComponent(p);return;
+ }
+
+ if(act==="groupMessage"){
+  const ids=[...document.querySelectorAll(".groupCheck:checked")].map(x=>x.value);
+  const list=data.accounts.filter(x=>ids.includes(x.id));
+  if(!list.length)return alert("একজনকে নির্বাচন করুন");
+  const msg="আপনার বকেয়া হিসাব:\n"+list.map(x=>x.name+" "+money(x.amount)).join("\n")+"\nদয়া করে পরিশোধ করুন।";
+  modal('<h3>তাগাদা মেসেজ</h3><textarea id="groupText">'+esc(msg)+'</textarea><input id="groupPhone" placeholder="মোবাইল নম্বর"><button class="primary" data-action="groupSend">WhatsApp-এ পাঠান</button>');
+  return;
+ }
+
+ if(act==="groupSend"){
+  sendWhatsApp($("groupPhone").value,$("groupText").value);return;
+ }
+
+ if(act==="backup"){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;link.download="dokani-backup.json";
+  document.body.appendChild(link);link.click();link.remove();
+  URL.revokeObjectURL(url);
+  return;
+ }
+
+ if(act==="importBackup"){
+  const file=$("backupFile").files[0];
+  if(!file)return alert("প্রথমে ব্যাকআপ ফাইল নির্বাচন করুন");
+  const reader=new FileReader();
+  reader.onload=function(){
+   try{
+    const x=JSON.parse(reader.result);
+    if(!Array.isArray(x.accounts))throw Error("Invalid");
+    data={...emptyData,...x};
+    Object.keys(emptyData).forEach(k=>{
+     if(!Array.isArray(data[k]))data[k]=[];
+    });
+    save();
+    alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে");
+    openPage("backup");
+   }catch(err){alert("সঠিক ব্যাকআপ ফাইল নয়");}
+  };
+  reader.readAsText(file);
+  return;
+ }
+
+ if(act==="restoreItem"||act==="permanent"){
+  const x=data.trash.find(x=>x.id===ident);
+  if(!x)return;
+  if(act==="restoreItem"){
+   if(x.kind==="account")data.accounts.push(x.item);
+   if(x.kind==="stock")data.stock.push(x.item);
+   if(x.kind==="note")data.notes.push(x.item);
+  }else{
+   if(!confirm("স্থায়ীভাবে মুছে ফেলবেন?"))return;
+  }
+  data.trash=data.trash.filter(y=>y.id!==ident);
+  save();openPage("recycle");return;
+ }
+
+ if(act==="printCard"&&a){
+  const w=window.open("","_blank");
+  if(!w)return alert("পপ-আপ অনুমতি দিন");
+  w.document.write(`
+  <meta charset="UTF-8">
+  <h2>দোকানি অ্যাপ - বাকির কার্ড</h2>
+  <h3>${esc(a.name)}</h3>
+  <p>${esc(a.phone)}</p>
+  <h2>${money(a.amount)}</h2>
+  <p>${a.type==="receive"?"আমার পাওনা":"আমার দেনা"}</p>
+  <button onclick="window.print()">প্রিন্ট</button>`);
+  w.document.close();
+  return;
+ }
+});
+
+/* ফর্ম জমা দেওয়ার কাজ */
+document.addEventListener("submit",function(e){
+ e.preventDefault();
+ const f=e.target;
+ const v=Object.fromEntries(new FormData(f));
+
+ if(f.id==="accountForm"){
+  data.accounts.push({
+   id:uid(),name:v.name.trim(),phone:v.phone,
+   type:v.type,amount:Number(v.amount),desc:v.desc
+  });
+  log("নতুন খাতা: "+v.name);
+  save();close();return;
+ }
+
+ if(f.id==="editForm"){
+  const a=data.accounts.find(x=>x.id===f.dataset.id);
+  if(!a)return;
+  Object.assign(a,{
+   name:v.name,phone:v.phone,type:v.type,
+   amount:Number(v.amount),desc:v.desc
+  });
+  log("খাতা সম্পাদনা: "+a.name);
+  save();close();return;
+ }
+
+ if(f.id==="paymentForm"){
+  const a=data.accounts.find(x=>x.id===f.dataset.id);
+  const n=Number(v.amount);
+  if(!a||n<=0)return alert("সঠিক টাকার পরিমাণ লিখুন");
+  if(n>a.amount)return alert("বর্তমান বকেয়ার চেয়ে বেশি টাকা দেওয়া যাবে না");
+  a.amount=Number(a.amount)-n;
+  data.transactions.unshift({
+   id:uid(),name:a.name,amount:n,type:"জমা/পরিশোধ",
+   date:new Date().toLocaleString("bn-BD"),desc:v.desc
+  });
+  log("জমা/পরিশোধ: "+a.name);
+  save();close();return;
+ }
+
+ if(f.id==="stockForm"){
+  data.stock.push({
+   id:uid(),name:v.name,qty:Number(v.qty),price:Number(v.price)
+  });
+  log("স্টক যোগ: "+v.name);
+  save();openPage("stock");return;
+ }
+
+ if(f.id==="noteForm"){
+  data.notes.unshift({id:uid(),title:v.title,text:v.text});
+  log("নতুন নোট: "+v.title);
+  save();openPage("notes");return;
+ }
+
+ if(f.id==="transForm"){
+  data.transactions.unshift({
+   id:uid(),name:v.name,amount:Number(v.amount),
+   type:f.dataset.type,date:new Date().toLocaleString("bn-BD"),
+   desc:v.desc
+  });
+  log(f.dataset.type+" যোগ");
+  save();
+  openPage(f.dataset.type==="রিচার্জ"?"recharge":"bills");
+  return;
+ }
+
+ if(f.id==="reminderForm"){
+  data.reminders.push({
+   id:uid(),title:v.title,time:v.time,done:false
+  });
+  log("রিমাইন্ডার যোগ");
+  save();openPage("reminders");return;
+ }
+});
+
+$("search").addEventListener("input",renderAccounts);
+$("filter").addEventListener("change",renderAccounts);
+
+/* নির্ধারিত সময়ে রিমাইন্ডার দেখানো */
+setInterval(function(){
+ let changed=false;
+ data.reminders.forEach(r=>{
+  if(!r.done&&new Date(r.time)<=new Date()){
+   r.done=true;
+   changed=true;
+   alert("রিমাইন্ডার: "+r.title);
+  }
+ });
+ if(changed)save();
+},30000);
+
+
+// Supabase Edge Function সংযোগ
+const API_URL="https://zqflvyqyrcixpweoutvv.supabase.co/functions/v1/dokani-api";
+const TOKEN_KEY="dokani_api_token_v1";
+const PROFILE_KEY="dokani_profile_v1";
+let apiToken=localStorage.getItem(TOKEN_KEY)||"";
+let cloudTimer=null;
+let cloudBusy=false;
+let cloudAgain=false;
+let profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null");
+
+async function apiCall(action,payload={}){
+ const headers={"Content-Type":"application/json"};
+ if(apiToken)headers.Authorization="Bearer "+apiToken;
+ const res=await fetch(API_URL,{method:"POST",headers,body:JSON.stringify({action,...payload,...(apiToken?{token:apiToken}:{})})});
+ let out={};
+ try{out=await res.json()}catch(e){throw new Error("সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি");}
+ if(!res.ok||out.error||out.success===false)throw new Error(out.error||"অনুরোধ সফল হয়নি");
+ return out;
+}
+function authMode(mode){
+ $("loginForm").classList.toggle("hidden",mode!=="login");
+ $("registerForm").classList.toggle("hidden",mode!=="register");
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("registerTab").classList.toggle("active",mode==="register");
+ $("authMsg").textContent="";
+}
+function authMessage(msg){$("authMsg").textContent=msg;}
+function showApp(){
+ $("authScreen").classList.add("hidden");
+ if(profile){$("shopTitle").textContent=profile.shop_name||"দোকানি অ্যাপ";$("ownerTitle").textContent=profile.owner_name||"স্মার্ট ডিজিটাল খাতা ও হিসাব";}
+}
+function showAuth(){ $("authScreen").classList.remove("hidden"); }
+function setCloudStatus(t){const el=$("syncStatus");if(el)el.textContent=t;}
+function normalizeCloudData(x){
+ const candidate=x?.app_data||x?.data?.app_data||x?.data||x;
+ if(candidate&&typeof candidate==="object"&&!Array.isArray(candidate)){
+  Object.keys(emptyData).forEach(k=>{if(Array.isArray(candidate[k]))data[k]=candidate[k];});
+  if(typeof candidate.profile_photo==="string")data.profile_photo=candidate.profile_photo;
+ }
+ Object.keys(emptyData).forEach(k=>{if(!Array.isArray(data[k]))data[k]=[];});
+}
+async function loadCloudData(){
+ setCloudStatus("অনলাইন হিসাব লোড হচ্ছে…");
+ const out=await apiCall("load_data");
+ normalizeCloudData(out);
+ localStorage.setItem(KEY,JSON.stringify(data));
+ update();setCloudStatus("☁ অনলাইনে সংরক্ষিত");
+}
+async function syncCloud(){
+ if(!apiToken)return;
+ if(cloudBusy){cloudAgain=true;return;}
+ cloudBusy=true;setCloudStatus("☁ সংরক্ষণ হচ্ছে…");
+ try{
+  await apiCall("save_data",{app_data:data});
+  setCloudStatus("☁ অনলাইনে সংরক্ষিত");
+ }catch(e){setCloudStatus("সিঙ্ক হয়নি: "+e.message);}
+ finally{cloudBusy=false;if(cloudAgain){cloudAgain=false;syncCloud();}}
+}
+function queueCloudSave(){
+ if(!apiToken)return;
+ clearTimeout(cloudTimer);
+ cloudTimer=setTimeout(syncCloud,900);
+}
+async function finishAuth(out){
+ if(!out.token)throw new Error("সার্ভার টোকেন দেয়নি। আবার চেষ্টা করুন।");
+ apiToken=out.token;localStorage.setItem(TOKEN_KEY,apiToken);
+ profile=out.account||null;if(profile)localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+ showApp();
+ try{await loadCloudData();}catch(e){setCloudStatus("ক্লাউড ডাটা লোড হয়নি: "+e.message);}
+ update();
+}
+$("logoutBtn").addEventListener("click",()=>{
+ if(!confirm("লগআউট করবেন? অনলাইনে সংরক্ষিত হিসাব থাকবে।"))return;
+ apiToken="";localStorage.removeItem(TOKEN_KEY);profile=null;localStorage.removeItem(PROFILE_KEY);
+ showAuth();authMode("login");
+});
+$("loginTab").addEventListener("click",()=>authMode("login"));
+$("registerTab").addEventListener("click",()=>authMode("register"));
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const phone=$("loginPhone").value.trim(),password=$("loginPassword").value;
+ if(!/^\d{4}$/.test(password)){authMessage("পাসওয়ার্ড ৪ সংখ্যার হতে হবে।");return;}
+ authMessage("লগইন হচ্ছে…");
+ try{const out=await apiCall("login",{phone,password});await finishAuth(out);}
+ catch(err){authMessage(err.message);}
+});
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const shop_name=$("regShop").value.trim(),owner_name=$("regOwner").value.trim(),phone=$("regPhone").value.trim(),password=$("regPassword").value;
+ if(!shop_name||!owner_name||!phone||!/^\d{4}$/.test(password)){authMessage("সব তথ্য দিন এবং ৪ সংখ্যার পাসওয়ার্ড লিখুন।");return;}
+ authMessage("অ্যাকাউন্ট তৈরি হচ্ছে…");
+ try{const out=await apiCall("register",{shop_name,owner_name,phone,password});await finishAuth(out);}
+ catch(err){authMessage(err.message);}
+});
+// আগের সেশনের টোকেন থাকলে ক্লাউড অ্যাকাউন্ট পুনরায় খুলুন
+(async function boot(){
+ if(!apiToken){showAuth();authMode("login");return;}
+ try{const out=await apiCall("load_data");
+  normalizeCloudData(out);
+  profile=out.account||profile;
+  if(profile)localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+  localStorage.setItem(KEY,JSON.stringify(data));showApp();update();setCloudStatus("☁ অনলাইনে সংরক্ষিত");
+ }catch(e){apiToken="";localStorage.removeItem(TOKEN_KEY);showAuth();authMode("login");authMessage("আবার লগইন করুন: "+e.message);}
+})();
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-auth-tab]");
+ if(b)authMode(b.dataset.authTab);
+});
+
+update();
+})();
+</script>
+</body>
+</html>
