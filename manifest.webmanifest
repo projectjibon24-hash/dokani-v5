@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "দোকানি অ্যাপ",
+  "short_name": "দোকানি",
+  "description": "স্মার্ট ডিজিটাল খাতা ও ব্যবসার হিসাব",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f3f6f5",
+  "theme_color": "#087b70",
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
